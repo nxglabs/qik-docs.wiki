@@ -40,7 +40,7 @@ Appinfo JSON used for Application configuration setup.
 
 
 ### Some important Notes
-* To fetch appinfo JSON from database use domain name. i.e. https://server.qik.ai/app/classes/w_appinfo?where={"domain": "elearning"}
+* To fetch appinfo JSON from database use domain name. e.g. https://server.qik.ai/app/classes/w_appinfo?where={"domain": "elearning"}
 * appname and domain name unique field in appname column
 * baseurl - to get server side data
 * accessType - to application permission (public/private)
