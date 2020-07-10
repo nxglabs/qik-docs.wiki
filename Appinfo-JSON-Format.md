@@ -1,5 +1,6 @@
 Appinfo JSON used for Application configuration setup. 
 
+
 ### JSON Format
 
 <pre>
@@ -36,3 +37,12 @@ Appinfo JSON used for Application configuration setup.
     ]
 }
 </pre>
+
+
+### Some important Notes
+* To fetch appinfo JSON from database use domain name. i.e. https://server.qik.ai/app/classes/w_appinfo?where={"domain": "elearning"}
+* appname and domain name unique field in appname column
+* baseurl - to get server side data
+* accessType - to application permission (public/private)
+* loginType - login setup. (mobile-otp/email-password/email-otp)
+* settings - used for application roles, extended user class and user redirect page and page id after successfully login 
