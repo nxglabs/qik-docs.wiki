@@ -1,8 +1,7 @@
 Dashboard Configuration file.
 
- ### JSON
-
 <pre>
+<code>
 {
     "dbTitle": "Dashboard(Dummy Dashboard)",
     "dbDescription": "",
@@ -319,19 +318,7 @@ Dashboard Configuration file.
                     "colmd": "6",
                     "collg": "6",
                     "widget": {
-                      "type": "List",
-                      "tabletype": "basic",
-                      "columnlabels": [
-                        "Txn Id",
-                        "Txn Date",
-                        "Amount"
-                      ],
-                      "aggregatecolumns": [
-                        "txnAmount"
-                      ],
-                      "aggregatetitles": [
-                        "Total Amount"
-                      ],
+                      "type": "List",                                    
                       "bgColor": "#FF5370",
                       "label": "Pune Location Student List",
                       "description": "",
@@ -354,36 +341,38 @@ Dashboard Configuration file.
     ]
   
 }
-
-<pre>
-
-### Notes:
+</code>
+</pre>
+<br/>
 <ul>
-<li> colxs, colmd, collg -- used for responsible columns (bootstrap property) </li>
+<h3> Notes:</h3>
+<li><b> colxs, colmd, collg </b>-- used for responsible columns (bootstrap property) </li>
 <li>
-    widget --> type - customeTag,customeHtml,Card,chart,List,table,report
-     1. customeTag - to display dashboard title
-     2. customeHtml - to display filter dropdown list, it filters dashboard contents yearly, monthly, today, yesterday,etc...
-     3. Card - to display total, count, etc. It use data and filter property for bind and filter query.
-          a. data - 
-                <pre>
+    <b>widget</b> --> type - customeTag,customeHtml,Card,chart,List,table,report <br/>
+     1. <b>customeTag</b> - to display dashboard title<br/>
+     2. <b>customeHtml</b> - to display filter dropdown list, it filters dashboard contents yearly, monthly, today, yesterday,etc...<br/>
+     3. <b>Card</b> - to display total, count, etc. It use data and filter property for bind and filter query.<br/>
+          a. <b>data</b> - <br/>
+                <code>
                      "data": {
                             "id": "17b7a3c9-ddad-f419-6237-d5c65bc43d84",
                             "queryType": "",
                             "class": "elearning_Customer",
                             "query": "where={\"AppId\":{\"$inQuery\":{\"where\":{\"OwnerId\":{\"$inQuery\":{\"where\":
-                                     {\"UserId\": {\"$inQuery\":\n{\"where\":{\"objectId\":\"#UserId#\"},\"className\":\"_User\"}}},                                  
+                                     {\"UserId\": {\"$inQuery\":\n{\"where\":{\"objectId\":\"#UserId#\"},\"className\":\"_User\"}}},     
                                      \"className\":\"elearning_Owner\"}}},\n\"className\":\"elearning_BuildConfig\"}},\"IsPaid\":true}
                                      &count=1",
                                     "key": "count"
                             }
-               </pre>
-             - queryType - it should be function or nothing. if queryType ="function" class should be "function/UniqueQuery"
-             - query - query for get record. in query if you get start and end with # keyword that can be replace with extented class 
+                 </code>
+               <br/>
+              <b>queryType</b> - it should be function or nothing. if queryType ="function" class should be "function/UniqueQuery"
+              <b>query</b> - query for get record. in query if you get start and end with # keyword that can be replace with extented class 
                values to get particular user record.
-             - key - to bind property from get result to view
-
-            b. filter - to filter dashboard data 
+              <b>key<b/> - to bind property from get result to view
+<br/>
+            b. <b>filter</b> - to filter dashboard data <br/>
+                        <code>
                         "filter": {
                                    "queryType": "function",
                                     "class": "functions/UniqueQuery",
@@ -392,10 +381,32 @@ Dashboard Configuration file.
                                      \"className\": \"elearning_Customer\"\n}",
                                     "key": "Total"
                                  }
-
-                           - query:- selected dropdown value replace with #filterCondition# and other start with and end with # value 
+                           </code>
+                           query:- selected dropdown value replace with #filterCondition# and other start with and end with # value 
                             replace with that value from extended class.
 
 
+</li>
+<li>
+<b>chart:</b><br/>
+      <b>charttype </b> - Bar,Line,Pie </br>
+      <b>y-axis-label</b> - to display y- axis label <br/>
+      <b> x-axis-label </b> - to display x axis label <br/>
+      <b>data</b> - to default display graphs query. here class property used for class name. displayField used for x and y axis value from getting result.</br>
+     <b>filter:</b> to filter graph query. here #filterCondition# replace with filter option value
+
+</li>
+<li>
+<b> table </b>: to display table format data <br/>
+<b>columnlabels</b>: array of displayValue and columnValue. displayValue - used for display header of table and columnValue used for to get value from record. <br/>
+<b> data </b>: same as above
+</li>
+<li>
+<b> report:</b> to display report ui on dashboard <br/>
+<b>reportId</b>: pass report objectId which you to display <br/>
+<b>filterKey</b>: to create filter query based on column name of table <br/>
+</li>
+<li>
+<b>List:</b> to display List view data. <br/>
 </li>
 </ul>
