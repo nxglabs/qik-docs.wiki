@@ -190,6 +190,45 @@ Report JSON Format
             "placeholder": ""
           }
         },
+{
+                            "colxs": "12",
+                            "colmd": "3",
+                            "collg": "3",
+                            "widget": {
+                                "type": "FromDate",
+                                "id": "formdate1",
+                                "bgColor": "",
+                                "label": "From Date",
+                                "description": "",
+                                "defaultValue": "#today#/#yesterday#/#fotm#/#folm#/#foty#/#foly#/#fotfy#/#folfy#/#fotq#/#folq#/#7daysbefore#",
+                                "valueKey": "Sale_Date",
+                                "filter": [
+                                    {
+                                        "query": "Sale_Date"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "colxs": "12",
+                            "colmd": "3",
+                            "collg": "3",
+                            "widget": {
+                                "type": "ToDate",
+                                "id": "todate1",
+                                "bgColor": "",
+                                "label": "To Date",
+                                "description": "",
+                                "defaultValue": "#today#/#yesterday#/#fotm#/#folm#/#foty#/#foly#/#fotfy#/#folfy#/#fotq#/#folq#/#7daysbefore#",
+                                "valueKey": "Sale_Date",
+                                "filter": [
+                                    {
+                                        "query": "Sale_Date",
+                                        "aggregateKey": ""
+                                    }
+                                ]
+                            }
+                        },
         {
           "colxs": "12",
           "colmd": "2",
@@ -539,6 +578,12 @@ id - it is mandatory and unique. <br>
 datatype - String/Number/Boolean <br>
 data - to bind and display list options use name and value property. name property bind with displaykey value and value property bind with valuekey property. <br>
 filter - to create search query depends on selected value and selected value replace with start and end with # when datatype is String & number and if datatype is Boolean it  replace with 0. <br>
+<hr>
+3. <b>CriteriaField </b>: default search query for Filter.
+<hr>
+4.<b>FormDate</b> : to create between date query it create from date query depends on valueKey.<br><hr>
+5. <b> ToDate </b>: to create between date query it create to date query depands on valuekey. filter is used to merge from date and to date value and it create search query. aggregateKey is used to create group total query. <br/><hr>
+
 
 
 
