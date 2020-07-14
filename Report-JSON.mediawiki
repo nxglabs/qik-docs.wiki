@@ -1,0 +1,501 @@
+Report JSON Format
+<pre>
+{
+  "rpTitle": "videos",
+  "rpDescription": "",
+  "rpType": "List",
+  "bgColor": "#fff",
+  "allowExcelExport": true,
+  "isFilterCollapsible": true,
+  "showSerialNos": true,
+  "allowSelectAll": false,
+  "VerticalViewOnMobile": false,
+  "rows": [
+    {
+      "type": "HeaderPanel",
+      "columns": [
+        {
+          "colxs": "8",
+          "colmd": "11",
+          "collg": "11",
+          "colsm": "8",
+          "widget": {
+            "type": "HeaderTag",
+            "bgcolor": "#fff",
+            "label": "Edit/Delete videos",
+            "description": "",
+            "data": null
+          }
+        },
+        {
+          "colxs": "4",
+          "colmd": "1",
+          "collg": "1",
+          "colsm": "4",
+          "widget": {
+            "type": "CreateButton",
+            "bgcolor": "#fff",
+            "icon": "fa fa-plus",
+            "className": "btn btn-info btn-xs",
+            "label": "Add",
+            "description": "",
+            "data": [
+              {
+                "formid": "3aHPTyGq6T"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "FilterPanel",
+      "columns": [
+        {
+          "colxs": "",
+          "colmd": "",
+          "collg": "",
+          "widget": {
+            "type": "CriteriaField",
+            "filter": [
+              {
+                "whereCondition": {
+                  "CreatedBy": {
+                    "__type": "Pointer",
+                    "className": "_User",
+                    "objectId": "#ucerId#"
+                  },
+                  "#$or": [
+                    {
+                      "Type": {
+                        "#$exists": false
+                      }
+                    },
+                    {
+                      "Type": "Video"
+                    }
+                  ]
+                },
+                "aggregateKey": []
+              }
+            ]
+          }
+        },
+        {
+          "colxs": "12",
+          "colmd": "3",
+          "collg": "3",
+          "widget": {
+            "type": "TextBox",
+            "id": "TextBox3964",
+            "dataType": "String",
+            "bgColor": "#ffffff",
+            "inputType": "MobileNumber/AutoCapitalise",
+            "defaultcountry": "in",
+            "minLength": 1,
+            "maxLength": 10,
+            "label": "Name",
+            "description": "",
+            "displayKey": "",
+            "valueKey": "VideoName",
+            "filter": [
+              {
+                "whereCondition": {
+                  "VideoName": {
+                    "#$regex": "#userid#",
+                    "#$options": "i"
+                  }
+                },
+                "aggregateKey": ""
+              }
+            ],
+            "placeholder": ""
+          }
+        },
+        {
+          "colxs": "12",
+          "colmd": "3",
+          "collg": "3",
+          "widget": {
+            "type": "DropDown",
+            "id": "DropDown3397",
+            "dataType": "String",
+            "bgColor": "bg-b-green",
+            "label": "Course",
+            "description": "",
+            "displayKey": "CourseTitle",
+            "valueKey": "objectId",
+            "data": [
+              {
+                "class": "elearning_Course",
+                "whereCondition": {
+                  "CreatedBy": {
+                    "__type": "Pointer",
+                    "className": "_User",
+                    "objectId": "#ucerId#"
+                  }
+                },
+                "keys": [
+                  "CourseTitle"
+                ]
+              }
+            ],
+            "filter": [
+              {
+                "class": "elearning_Videos",
+                "whereCondition": {
+                  "CoursePtr": {
+                    "__type": "Pointer",
+                    "className": "elearning_Course",
+                    "objectId": "#searchptr#"
+                  }
+                },
+                "aggregateKey": ""
+              }
+            ],
+            "placeholder": ""
+          }
+        },
+        {
+          "colxs": "12",
+          "colmd": "3",
+          "collg": "3",
+          "widget": {
+            "type": "StaticDropdown",
+            "id": "DropDown3395",
+            "dataType": "String",
+            "bgColor": "bg-b-green",
+            "label": "Type",
+            "description": "",
+            "displayKey": "name",
+            "valueKey": "value",
+            "data": [
+              {
+                "name": "Free",
+                "value": "Free"
+              },
+              {
+                "name": "Paid",
+                "value": "Paid"
+              }
+            ],
+            "filter": [
+              {
+                "whereCondition": {
+                  "VideoPaidType": "#VideoPaidType#"
+                },
+                "aggregateKey": ""
+              }
+            ],
+            "placeholder": ""
+          }
+        },
+        {
+          "colxs": "12",
+          "colmd": "2",
+          "collg": "2",
+          "widget": {
+            "type": "Button",
+            "icon": "fa fa-plus",
+            "className": "btn btn-info",
+            "label": "Search",
+            "description": "",
+            "filter": [
+              {
+                "class": "elearning_Videos",
+                "whereCondition": {
+                  "CreatedBy": {
+                    "__type": "Pointer",
+                    "className": "_User",
+                    "objectId": "#ucerId#"
+                  }
+                },
+                "keys": [
+                  "CoursePtr.CourseTitle",
+                  "SubjectsPtr.SubjectName",
+                  "VideoName",
+                  "VideoPaidType",
+                  "VideoLogo",
+                  "VideoUrl",
+                  ""
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "BodyPanel",
+      "columns": [
+        {
+          "colxs": "12",
+          "colmd": "12",
+          "collg": "12",
+          "widget": {
+            "type": "table",
+            "columns": [
+              {
+                "displayName": "User Name",
+                "columnName": "#Title #Name",
+                "alignment": "center",
+                "format": "",
+                "round": "",
+                "fontsize": 12,
+                "bold": null,
+                "italic": null,
+                "bgcolor": "",
+                "fontcolor": ""
+              },
+              {
+                "displayName": "Startdatetime",
+                "columnName": "Startdatetime",
+                "alignment": "left",
+                "format": "mmddyy",
+                "round": "",
+                "bgcolor": "",
+                "fontcolor": ""
+              },
+              {
+                "displayName": "Price",
+                "columnName": "Price",
+                "alignment": "right",
+                "format": "INR",
+                "round": "",
+                "bgcolor": "",
+                "fontcolor": ""
+              },
+              {
+                "displayName": "EmailOptOut",
+                "columnName": "EmailOptOut",
+                "alignment": "center",
+                "format": "boolean",
+                "round": "",
+                "displayValue": {
+                  "true": "Active",
+                  "false": "In-active"
+                },
+                "fontsize": 12,
+                "bold": null,
+                "italic": null,
+                "bgcolor": "",
+                "fontcolor": ""
+              },
+              {
+                "displayName": "Course",
+                "columnName": "CoursePtr.CourseTitle",
+                 "alignment": "center",
+                "format": "",
+                "round": "",
+                "fontsize": 12,
+                "bold": null,
+                "italic": null,
+                "bgcolor": "",
+                "fontcolor": ""
+              },
+              {
+                "displayName": "Logo",
+                "columnName": "VideoLogo",
+                "alignment": "center",
+                "format": "image",
+                "round": "",
+                "bgcolor": "",
+                "fontcolor": "",
+                 "bold": null,
+                "italic": null
+              },
+              {
+                "displayName": "ColOther",
+                "columnName": "ColOther",
+                "alignment": "center",
+                "format": "onedecimal/twodecimal/percent/USD/12hrtime/mmddyy/string",
+                "round": "",
+                "bgcolor": "",
+                "fontcolor": "",
+                 "bold": null,
+                "italic": null
+              }
+              
+            ],
+            "actions": [
+              {
+                "label": "",
+                "icon": "fa fa-pencil",
+                "btnCss": "btn btn-success btn-xs",
+                "actionType": "Edit",
+                "data": [
+                  {
+                    "formId": "3aHPTyGq6T",
+                    "class": "elearning_Videos"
+                  }
+                ]
+              },
+              {
+                "isBulk": false,
+                "isRowLevel": true,
+                "label": "",
+                "icon": "fa fa-trash",
+                "btnCss": "btn btn-danger btn-xs",
+                "actionType": "Delete",
+                "data": [
+                  {
+                    "class": "elearning_Videos"
+                  }
+                ]
+              },
+              {
+                "isBulk": false,
+                "isRowLevel": true,
+                "actionType": "UIAction",
+                "label": "Build apk",
+                "componentType": "edit",
+                "componentId": "T9l3lSGkaH",
+                "functionName": "BuildAppConfig",
+                "icon": "fa fa-money",
+                "btnCss": "btn btn-primary btn-xs",
+                "modalWidth": "100",
+                "modalHeight": "100",
+                "class": "elearning_BuildConfig",
+                "confirmMessage": "Are you sure to trigger apk?"
+              },
+              {
+                "isBulk": false,
+                "isRowLevel": true,
+                "actionType": "UpdateColumnValue",
+                "fieldName": "EmailOptOut",
+                "class": "crm_Contact",
+                "values": [
+                  {
+                    "value": "true",
+                    "label": "Yes",
+                    "btnCss": null,
+                    "icon": null,
+                    "confirmMessage": null
+                  },
+                  {
+                    "value": "false",
+                    "label": "No",
+                    "btnCss": "btn btn-info btn-xs",
+                    "icon": "fa fa-square-o",
+                    "confirmMessage": ""
+                  }
+                ]
+              },
+              {
+                "label": null,
+                "icon": "fa fa-eye",
+                "btnCss": "btn btn-info btn-xs",
+                "actionType": "Detail",
+                "data": [
+                  {
+                    "viewId": "aDtUH4wITH",
+                    "class": "crm_Contact"
+                  }
+                ]
+              },
+              {
+                "label": null,
+                "icon": "fa fa-eye",
+                "btnCss": "btn btn-info btn-xs",
+                "actionType": "View",
+                "data": [
+                  {
+                    "formId": "K1bdJtyUc7",
+                    "class": "elearning_BuildConfig"
+                  }
+                ]
+              },
+              {
+                "isBulk": false,
+                "isRowLevel": true,
+                "label": "",
+                "icon": "fa fa-trash",
+                "btnCss": "btn btn-danger btn-xs",
+                "actionType": "CustomFunctions",
+                "functionName": "fn_deleteredeem",
+                "class": "",
+                "confirmMessage": "Are you sure you want to delete this record."
+              }
+            ],
+            "aggregaterow": [
+              {
+                "aggregaterowlabel": "Fee Balance",
+                "alignment": "left",
+                "fontsize": "18",
+                "bold": true,
+                "italic": false,
+                "bgcolor": "",
+                "fontcolor": "",
+                "values": [
+                  {
+                    "columnno": 11,
+                    "aggregationType": "total",
+                    "aggregateKey": "BalanceFees",
+                    "defaultAggregateQuery": "{\"condition\":\"match={'CreatedBy':'#currentUserId#'}&group={'objectId':'BranchId','total':{'$sum':'$BalanceFees'}}\",\"className\":\"careerhub_TblStudent\"}"
+                  }
+                ]
+              }
+            ],
+            "settings": [],
+            "pagination": {
+              "currentPage": 1,
+              "recordsPerPage": 10,
+              "upperPageBound": 5,
+              "lowerPageBound": 0,
+              "isPrevBtnActive": false,
+              "isNextBtnActive": false,
+              "pageBound": 5
+            },
+            "bgColor": "#FF5370",
+            "label": "",
+            "description": "",
+            "data": [
+              {
+                "class": "elearning_Videos",
+                "whereCondition": {
+                  "CreatedBy": {
+                    "__type": "Pointer",
+                    "className": "_User",
+                    "objectId": "#ucerId#"
+                  },
+                  "#$or": [
+                    {
+                      "Type": {
+                        "#$exists": false
+                      }
+                    },
+                    {
+                      "Type": "Video"
+                    }
+                  ]
+                },
+                "keys": [
+                  "CoursePtr.CourseTitle",
+                  "SubjectsPtr.SubjectName",
+                  "VideoName",
+                  "VideoPaidType",
+                  "VideoLogo",
+                  "VideoUrl"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+</pre>
+<br/>
+Descriptions
+<br/>
+<b>allowExcelExport :</b> - used to allow or not allow excel export functionality.value should be true/false. <br/>
+<b>isFilterCollapsible :</b>- used to show or hide filter row. value should be true/false. <br/>
+<b>showSerialNos :</b> - used to show or hide serial numbers on row level. value should be true/false. <br>
+<b>allowSelectAll :</b> - used to show or hide checkbox on row level. Value should be true/false. <br/>
+<b>VerticalViewOnMobile :+1: </b> - used to display or not display vertical view on Mobile. value should be true or false. </br>
+<b>row:</b> array of type and columns object. <br>
+type : 1. HeaderPanel  2. FilterPanel  3. BodyPanel
+
+
+
