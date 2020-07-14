@@ -493,9 +493,16 @@ Descriptions
 <b>isFilterCollapsible :</b>- used to show or hide filter row. value should be true/false. <br/>
 <b>showSerialNos :</b> - used to show or hide serial numbers on row level. value should be true/false. <br>
 <b>allowSelectAll :</b> - used to show or hide checkbox on row level. Value should be true/false. <br/>
-<b>VerticalViewOnMobile :+1: </b> - used to display or not display vertical view on Mobile. value should be true or false. </br>
-<b>row:</b> array of type and columns object. <br>
+<b>VerticalViewOnMobile :+1: </b> - used to display or not display vertical view on Mobile. value should be true or false. <br/>
+<b>row:</b> array of type and columns object. <br/>
 type : 1. HeaderPanel  2. FilterPanel  3. BodyPanel
+<br/>
+1. <b>HeaderPanel:</b> It is used to display title of report and add button to add record. <br/>
+  In HeaderPanel sub widget - HeaderTag and CreateButton <br/>
+a. HeaderTag : Heading of the report
+b. CreateButton : To Add new record display button based on their widget properties such as label, icon, className, etc... In data --> formId - to display form in modal
+
+
 
 
 
