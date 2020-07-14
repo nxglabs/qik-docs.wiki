@@ -513,17 +513,18 @@ b. CreateButton : To Add new record display button based on their widget propert
 </ul>
 <br/>
 
-<b>TextBox</b>: used to filter data as per input values. <br>
-- id : it is mandatory and unique.<br>
-- dataType : String/Boolean/Number<br>
-- inputType : it is optional property. value - MobileNumber / AutoCapitalise. <br>
+<b>TextBox</b>: used to filter data as per input values. <br><br>
+id - it is mandatory and unique.<br><br>
+dataType - String/Boolean/Number<br><br>
+inputType - it is optional property. value - MobileNumber / AutoCapitalise. <br>
       * MobileNumber - used for mobile number search validation. if you use MobileNumber than defaultcountry is mandatory.<br>
       * AutoCapitalise - used for input value display in Uppercase Letter.<br><br>
 
-- valueKey : it is mandatory. it used to create search condition query.<br><br>
--filter : it is mandatory to fill all object key and value property. It used to create search textbox criteria query. In whereCondition object start with and end with # replace with extended class property value.<br><br>
+valueKey - it is mandatory. it used to create search condition query.<br><br>
+filter - it is mandatory to fill all object key and value property. It used to create search textbox criteria query. In whereCondition object start with and end with # replace with extended class property value.<br><br>
 
--aggregateKey : it is optional.it is used for group total depends on textbox search criteria.<br><br>
+aggregateKey - it is optional.it is used for group total depends on textbox search criteria.<br><br>
+<hr>
 
 
 
