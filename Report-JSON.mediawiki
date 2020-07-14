@@ -521,10 +521,20 @@ inputType - it is optional property. value - MobileNumber / AutoCapitalise. <br>
       * AutoCapitalise - used for input value display in Uppercase Letter.<br><br>
 
 valueKey - it is mandatory. it used to create search condition query.<br><br>
-filter - it is mandatory to fill all object key and value property. It used to create search textbox criteria query. In whereCondition object start with and end with # replace with extended class property value.<br><br>
+filter - it is mandatory. It used to create search textbox criteria query. In whereCondition object start with and end with # replace with extended class property value.<br><br>
 
-aggregateKey - it is optional.it is used for group total depends on textbox search criteria.<br><br>
+aggregateKey - it is optional.it is used for group total depends on textbox search criteria.<br>
 <hr>
+2.<b>DropDown</b>: used to to create drop down list.<br><br>
+id - it is mandatory and unique. <br>,br>
+dataType - String/Number/Boolean <br><br>
+displayKey - to display name on dropdown <br><br>
+valueKey - to search value for dropdown. <br><br>
+data - to bind data to dropdown depends on data whereCondition object and class. It binds value to the drop down list depends on displaykey and valuekey property. And keys array to bind with whereCondition to find particular column. <br><br>
+
+filter: to create search query depends on selected value. Selected value replace with start and end with # value and create search query.<br>
+<hr>
+
 
 
 
