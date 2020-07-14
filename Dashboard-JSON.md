@@ -356,3 +356,46 @@ Dashboard Configuration file.
 }
 
 <pre>
+
+### Notes:
+<ul>
+<li> colxs, colmd, collg -- used for responsible columns (bootstrap property) </li>
+<li>
+    widget --> type - customeTag,customeHtml,Card,chart,List,table,report
+     1. customeTag - to display dashboard title
+     2. customeHtml - to display filter dropdown list, it filters dashboard contents yearly, monthly, today, yesterday,etc...
+     3. Card - to display total, count, etc. It use data and filter property for bind and filter query.
+          a. data - 
+                <pre>
+                     "data": {
+                            "id": "17b7a3c9-ddad-f419-6237-d5c65bc43d84",
+                            "queryType": "",
+                            "class": "elearning_Customer",
+                            "query": "where={\"AppId\":{\"$inQuery\":{\"where\":{\"OwnerId\":{\"$inQuery\":{\"where\":
+                                     {\"UserId\": {\"$inQuery\":\n{\"where\":{\"objectId\":\"#UserId#\"},\"className\":\"_User\"}}},                                  
+                                     \"className\":\"elearning_Owner\"}}},\n\"className\":\"elearning_BuildConfig\"}},\"IsPaid\":true}
+                                     &count=1",
+                                    "key": "count"
+                            }
+               </pre>
+             - queryType - it should be function or nothing. if queryType ="function" class should be "function/UniqueQuery"
+             - query - query for get record. in query if you get start and end with # keyword that can be replace with extented class 
+               values to get particular user record.
+             - key - to bind property from get result to view
+
+            b. filter - to filter dashboard data 
+                        "filter": {
+                                   "queryType": "function",
+                                    "class": "functions/UniqueQuery",
+                                    "query": "{\n    \"condition\": \"match={'AppId':'#AppId.objectId#','IsPaid':true,'updatedAt': 
+                                     {#filterCondition#}}&group={'objectId':null,'Total':{'$sum':1}}&project={'objectId':1,'Total':1}\",\n    
+                                     \"className\": \"elearning_Customer\"\n}",
+                                    "key": "Total"
+                                 }
+
+                           - query:- selected dropdown value replace with #filterCondition# and other start with and end with # value 
+                            replace with that value from extended class.
+
+
+</li>
+</ul>
