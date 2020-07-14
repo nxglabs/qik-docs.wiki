@@ -513,32 +513,32 @@ b. CreateButton : To Add new record display button based on their widget propert
 </ul>
 <br/>
 
-<b>TextBox</b>: used to filter data as per input values. <br><br>
-id - it is mandatory and unique.<br><br>
-dataType - String/Boolean/Number<br><br>
+<b>TextBox</b>: used to filter data as per input values. <br>
+id - it is mandatory and unique.<br>
+dataType - String/Boolean/Number<br>
 inputType - it is optional property. value - MobileNumber / AutoCapitalise. <br>
       * MobileNumber - used for mobile number search validation. if you use MobileNumber than defaultcountry is mandatory.<br>
-      * AutoCapitalise - used for input value display in Uppercase Letter.<br><br>
+      * AutoCapitalise - used for input value display in Uppercase Letter.<br>
 
-valueKey - it is mandatory. it used to create search condition query.<br><br>
-filter - it is mandatory. It used to create search textbox criteria query. In whereCondition object start with and end with # replace with extended class property value.<br><br>
+valueKey - it is mandatory. it used to create search condition query.<br>
+filter - it is mandatory. It used to create search textbox criteria query. In whereCondition object start with and end with # replace with extended class property value.<br>
 
 aggregateKey - it is optional.it is used for group total depends on textbox search criteria.<br>
 <hr>
-2.<b> DropDown</b>: used to to create drop down list.<br><br>
-id - it is mandatory and unique. <br><br>
-dataType - String/Number/Boolean <br><br>
-displayKey - to display name on dropdown <br><br>
-valueKey - to search value for dropdown. <br><br>
-data - to bind data to dropdown depends on data whereCondition object and class. It binds value to the drop down list depends on displaykey and valuekey property. And keys array to bind with whereCondition to find particular column. <br><br>
+2.<b> DropDown</b>: used to to create drop down list.<br>
+id - it is mandatory and unique. <br>
+dataType - String/Number/Boolean <br>
+displayKey - to display name on dropdown <br>
+valueKey - to search value for dropdown. <br>
+data - to bind data to dropdown depends on data whereCondition object and class. It binds value to the drop down list depends on displaykey and valuekey property. And keys array to bind with whereCondition to find particular column. <br>
 
 filter - to create search query depends on selected value. Selected value replace with start and end with # value and create search query.<br>
 <hr>
-3. <b>StaticDropdown </b>: used to create static dropdown list. <br><br>
-id - it is mandatory and unique. <br><br>
-datatype - String/Number/Boolean <br><br>
-data - to bind and display list options use name and value property. name property bind with displaykey value and value property bind with valuekey property. <br><br>
-filter - to create search query depends on selected value and selected value replace with start and end with # when datatype is String & number and if datatype is Boolean it  replace with 0. <br><br>
+3. <b>StaticDropdown </b>: used to create static dropdown list. <br>
+id - it is mandatory and unique. <br>
+datatype - String/Number/Boolean <br>
+data - to bind and display list options use name and value property. name property bind with displaykey value and value property bind with valuekey property. <br>
+filter - to create search query depends on selected value and selected value replace with start and end with # when datatype is String & number and if datatype is Boolean it  replace with 0. <br>
 
 
 
