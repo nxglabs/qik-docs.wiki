@@ -497,10 +497,29 @@ Descriptions
 <b>row:</b> array of type and columns object. <br/>
 type : 1. HeaderPanel  2. FilterPanel  3. BodyPanel
 <br/>
-1. <b>HeaderPanel:</b> It is used to display title of report and add button to add record. <br/>
+1. <b>HeaderPanel:</b> It is used to display title of report and add button to add record. <br>
   In HeaderPanel sub widget - HeaderTag and CreateButton <br/>
-a. HeaderTag : Heading of the report
-b. CreateButton : To Add new record display button based on their widget properties such as label, icon, className, etc... In data --> formId - to display form in modal
+a. HeaderTag : Heading of the report <br/>
+b. CreateButton : To Add new record display button based on their widget properties such as label, icon, className, etc...<br>
+ In data --> formId - to display form in modal<br>
+
+2. <b>FilterPanel</b>: used to filter records as per selected values. Filters option as follows:<br/>
+<ul>
+<li> TextBox </li>
+<li> DropDown </li>
+<li> StaticDropdown </li>
+<li>FormDate</li>
+<li>ToDate</li>
+</ul>
+<br/>
+
+<b>TextBox</b>: used to filter data as per input values. <br>
+- id : it is mandatory and unique.<br>
+- dataType : String/Boolean/Number<br>
+- inputType : it is optional property. value - MobileNumber / AutoCapitalise. <br>
+
+
+
 
 
 
