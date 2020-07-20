@@ -722,6 +722,53 @@ actionType - 'Delete' <br/>
 class - to delete record from this class
 </td>
 </tr>
+<tr>
+<th>
+UIAction - to perform row/bulk level ui action
+</th>
+<td>
+{
+                                        "isBulk": true,
+                                        "isRowLevel": false,
+                                        "actionType": "UIAction",
+                                        "label": "Send SMS",
+                                        "icon": "fa fa-wechat",
+                                        "btnCss": "btn btn-success btn-xs",
+                                        "componentType": "sendSms",
+                                        "componentId": "e1iOtUiNDu",
+                                        "functionName": "sendSms",
+                                        "modalWidth": "200px",
+                                        "modalHeight": "200px",
+                                        "class": "",
+                                        "confirmMessage": "Are you sure you want to change"
+                                    }
+</td>
+<td>
+componentType - sendSms/form/report/edit
+</td>
+</tr>
+<tr>
+<th>
+CustomFunctions  - to perform Custom Functionality on data
+</th>
+<td>
+  {
+                                        "isBulk": false,
+                                        "isRowLevel": true,
+                                        "label": "",
+                                        "icon": "fa fa-trash",
+                                        "btnCss": "btn btn-danger btn-xs",
+                                        "actionType": "CustomFunctions",
+                                        "functionName": "fn_deleteredeem",
+                                        "class": "",
+                                        "confirmMessage": "Are you sure you want to delete this record."
+                                    }
+</td>
+<td>
+"actionType": "CustomFunctions",<br>
+                                        "functionName"- function name to perform action on data
+</td>
+</tr>
 </table>
 
 
