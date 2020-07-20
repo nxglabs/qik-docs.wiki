@@ -1,5 +1,5 @@
 Report JSON Format
-<pre>
+```yaml
 {
   "rpTitle": "videos",
   "rpDescription": "",
@@ -524,7 +524,7 @@ Report JSON Format
     }
   ]
 }
-</pre>
+```
 <br/>
 Descriptions
 <br/>
@@ -658,7 +658,7 @@ e. fontsize,bold,italic,bgcolor,fontcolor - these properties used for font style
  View Actions - to display view report  
 </th>
 <td>
-                      <pre>    {
+                         {
                                 "label": "View",
                                 "icon": "fa fa-eye",
                                 "btnCss": "btn btn-success btn-xs",
@@ -669,7 +669,7 @@ e. fontsize,bold,italic,bgcolor,fontcolor - these properties used for font style
                                         "class": "crm_Contact"
                                     }
                                 ]
-                            } </pre>
+                            } 
 </td>
 <td>
   actionType - "Detail" <br>
@@ -679,7 +679,7 @@ e. fontsize,bold,italic,bgcolor,fontcolor - these properties used for font style
 <tr>
 <th> Edit - To edit row level data use Edit actionType. </th>
 <td>
-    <pre>                      {
+                         {
                                 "label": "Edit",
                                 "icon": "fa fa-pencil",
                                 "btnCss": "btn btn-success btn-xs",
@@ -690,7 +690,7 @@ e. fontsize,bold,italic,bgcolor,fontcolor - these properties used for font style
                                         "class": "crm_Contact"
                                     }
                                 ]
-                            } </pre>
+                            } 
 </td>
 <td>
 actionType - Edit <br>
@@ -703,7 +703,7 @@ class - to get data from class to edit and save
 Delete - to delete row level data from class
 </th>
 <td>
-                     <pre>      {
+                      {
                                 "isBulk": false,
                                 "isRowLevel": true,
                                 "label": "Delete",
@@ -716,7 +716,6 @@ Delete - to delete row level data from class
                                     }
                                 ]
                             }
-</pre>
 </td>
 <td>
 actionType - 'Delete' <br/>
