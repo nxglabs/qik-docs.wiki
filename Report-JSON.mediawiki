@@ -584,6 +584,80 @@ filter - to create search query depends on selected value and selected value rep
 4.<b>FormDate</b> : to create between date query it create from date query depends on valueKey.<br><hr>
 5. <b> ToDate </b>: to create between date query it create to date query depands on valuekey. filter is used to merge from date and to date value and it create search query. aggregateKey is used to create group total query. <br/><hr>
 6. <b>Button </b>:  To create main query <hr>
+<br>
+3. <b>BodyPanel<b>: To display body of report.<br>
+<b>type</b>:BodyPanel widget contains two types. <br> a. table <br/> b.kanban <br>
+
+<b> columns </b>: array of display column format. this array contain following properties:<br>
+a. displayName - to display heading of column name <br>
+b. columnName - to access field data from object e.g. "Email". To merge no. of column in single column use # prefix with column name e.g. "#FirstName #LastName". To get pointer value use period symbol in column name e.g. "UserId.Name".<br>
+c.alignment - to align text in cell use left/right/center <br>
+d. format - to display column data in special format e.g. image,ddmmyy,etc. <br>
+<table>
+<tr>
+<th>To display image format</th>
+<td>image</td>
+<td>"format":"image"</td>
+</tr>
+<tr>
+<th>To display ddmmyy format</th>
+<td>ddmmyy</td>
+<td>"format":"ddmmyy"</td>
+</tr>
+<tr>
+<th>To display mmddyy</th>
+<td>mmddyy</td>
+<td>"format":"mmddyy"</td>
+</tr>
+<tr>
+<th>To display Indian currency</th>
+<td>INR</td>
+<td>"format":"INR"</td>
+</tr>
+<tr>
+<th>To display USA currency</th>
+<td>USD</td>
+<td>"format":"USD"</td>
+</tr>
+<tr>
+<th>To display USA currency</th>
+<td>USD</td>
+<td>"format":"USD"</td>
+</tr>
+<tr>
+<th>To display two decimal number</th>
+<td>twodecimal</td>
+<td>"format":"twodecimal"</td>
+</tr>
+<tr>
+<th>To display one decimal number</th>
+<td>onedecimal</td>
+<td>"format":"onedecimal"</td>
+</tr>
+<tr>
+<th>To display percent number</th>
+<td>percent</td>
+<td>"format":"percent"</td>
+</tr>
+<tr>
+<th>To display 12 hr time</th>
+<td>12hrtime</td>
+<td>"format":"12hrtime"</td>
+</tr>
+<tr>
+<th>To display boolean value in meaning full text</th>
+<td>boolean <br>
+"displayValue":{"true":"Paid","false":"Free"}
+</td>
+<td>"format":"boolean" <br>
+"displayValue":{"true":"Paid","false":"Free"}
+</td>
+</tr>
+</table>
+
+
+
+
 
 
 
