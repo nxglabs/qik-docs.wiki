@@ -769,6 +769,37 @@ CustomFunctions  - to perform Custom Functionality on data
                                         "functionName"- function name to perform action on data
 </td>
 </tr>
+<tr>
+<th>
+UpdateColumnValue - to perform switch value  
+</th>
+<td>
+{
+                                        "isBulk": false,
+                                        "isRowLevel": true,
+                                        "actionType": "UpdateColumnValue",
+                                        "fieldName": "Isanswered",
+                                        "class": "elearning_AskQueries",
+                                        "values": [
+                                            {
+                                                "value": true,
+                                                "label": "Yes",
+                                                "btnCss": "btn btn-info btn-xs",
+                                                "icon": "",
+                                                "confirmMessage": "Is Answered!"
+                                            },
+                                            {
+                                                "value": false,
+                                                "label": "No",
+                                                "btnCss": "btn btn-info btn-xs",
+                                                "icon": "",
+                                                "confirmMessage": "Is Answered!"
+                                            }
+                                        ]
+                                    }
+</td>
+<td></td>
+</tr>
 </table>
 
 
