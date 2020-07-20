@@ -620,11 +620,6 @@ d. format - to display column data in special format e.g. image,ddmmyy,etc. <br>
 <td>"format":"USD"</td>
 </tr>
 <tr>
-<th>To display USA currency</th>
-<td>USD</td>
-<td>"format":"USD"</td>
-</tr>
-<tr>
 <th>To display two decimal number</th>
 <td>twodecimal</td>
 <td>"format":"twodecimal"</td>
@@ -654,7 +649,80 @@ d. format - to display column data in special format e.g. image,ddmmyy,etc. <br>
 </td>
 </tr>
 </table>
+e. fontsize,bold,italic,bgcolor,fontcolor - these properties used for font styles. <br>
 
+<b> actions </b>: actions array used to perform report row level or bulk actions. <br>
+<table>
+<tr>
+<th>
+ View Actions - to display view report  
+</th>
+<td>
+                          {
+                                "label": "View",
+                                "icon": "fa fa-eye",
+                                "btnCss": "btn btn-success btn-xs",
+                                "actionType": "Detail",
+                                "data": [
+                                    {
+                                        "viewId": "vF79cnwFjW",
+                                        "class": "crm_Contact"
+                                    }
+                                ]
+                            }
+</td>
+<td>
+  actionType - "Detail" <br>
+  viewId - objectId of viewDetails.
+</td>
+</tr>
+<tr>
+<th> Edit - To edit row level data use Edit actionType. </th>
+<td>
+                          {
+                                "label": "Edit",
+                                "icon": "fa fa-pencil",
+                                "btnCss": "btn btn-success btn-xs",
+                                "actionType": "Edit",
+                                "data": [
+                                    {
+                                        "formId": "vF79cnwFjW",
+                                        "class": "crm_Contact"
+                                    }
+                                ]
+                            }
+</td>
+<td>
+actionType - Edit <br>
+formId -  objectId of form to edit data,<br>
+class - to get data from class to edit and save
+</td>
+</tr>
+<tr>
+<th>
+Delete - to delete row level data from class
+</th>
+<td>
+                           {
+                                "isBulk": false,
+                                "isRowLevel": true,
+                                "label": "Delete",
+                                "icon": "fa fa-trash",
+                                "btnCss": "btn btn-danger btn-xs",
+                                "actionType": "Delete",
+                                "data": [
+                                    {
+                                        "class": "crm_Contact"
+                                    }
+                                ]
+                            }
+</td>
+<td>
+actionType - 'Delete' <br/>
+class - to delete record from this class
+</td>
+</tr>
+</table>
 
 
 
