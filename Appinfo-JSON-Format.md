@@ -3,10 +3,10 @@ Appinfo JSON used for Application configuration setup.
 
 ### JSON Format
 
-```json
+```jsonc
 {
 
-//The display name of the client application to which this installation belongs.
+    // The display name of the client application to which this installation belongs.
     "appname": "elearning",
 //The simplest thing to do is start your initial development release at 0.1.0 and then increment the minor version for each subsequent release.
     "version": "0.1",
