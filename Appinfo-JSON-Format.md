@@ -28,7 +28,7 @@ Appinfo JSON used for Application configuration setup.
     "branding_image": "",
 //You can make a .png image and then use one of the following snippets between the <head> tags of your static HTML documents
     "fev_Icon": "https://nxgcreator.s3.ap-south-1.amazonaws.com/QIK%20E-LEARNING_48x48.png",
-//It has include 5 different defaultRole is UAT Owner,Premium,owner,Support,Customer
+//It has include all app role Ex: elearning_UAT Owner,Premium,owner,Support,Customer
 //It has its own separate authentication
 // As per the defaultRole is UAT Owner,Premium,owner,Support,Customer change its other functionality
 //such as role,menuId,pageType,pageId,extended_class are changes as per defaultRole
