@@ -3,7 +3,7 @@ Appinfo JSON used for Application configuration setup.
 
 ### JSON Format
 
-<pre>
+```json
 {
     "appname": "elearning",
     "version": "0.1",
@@ -36,7 +36,7 @@ Appinfo JSON used for Application configuration setup.
         }
     ]
 }
-</pre>
+```
 
 
 ### Some important Notes
