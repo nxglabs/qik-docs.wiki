@@ -6,10 +6,9 @@ Appinfo JSON used for Application configuration setup.
 ```jsonc
 {
 
-    // The display name of the client application to which this installation belongs.
-    "appname": "elearning",
-//The simplest thing to do is start your initial development release at 0.1.0 and then increment the minor version for each subsequent release.
-    "version": "0.1",
+    
+    "appname": "elearning", // The display name of the client application to which this installation belongs.
+    "version": "0.1", //The simplest thing to do is start your initial development release at 0.1.0 and then increment the minor version for each subsequent release.
 //you can integrate Google sign-in into your website that allows your site visitors to login in one click.
     "googleClietId": "",
 //Once you've registered your app, you can assign roles to anyone with a Developer Account who will be helping you with development
