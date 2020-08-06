@@ -100,7 +100,8 @@ Appinfo JSON used for Application configuration setup.
 * loginType     - login setup. (mobile-OTP/email-password/email-OTP), log in with a social account
 
 * domain        - It indicates application domain
-                 The value specified here indicates the URL from where the newly create app can be accessed. For example value "elearning" specified here will mean that the the app is available from https://elearning.qik.ai on production and https://elearning.uat.qik.ai on UAT.
+                 The value specified here indicates the URL from where the newly created app can be accessed. For example value "elearning" specified 
+                 here will mean that the app is available from https://elearning.qik.ai on production and https://elearning.uat.qik.ai on UAT.
                  To fetch app info JSON from database use domain name. e.g. https://server.qik.ai/app/classes/w_appinfo?where={"domain": "eLearning"}
 
 
