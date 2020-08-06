@@ -412,8 +412,137 @@ Dashboard Configuration file.
 </ul>
 
 
+* **dbTitle**               -Dashboard is the main home page. This is the dashboard title.
 
+* **dbDescription**         -This is the description of the dashboard.
 
-### Some important Notes
+* **bgColor**               -This is the CSS background-color property.
 
+* **rows**                  -One row is divided into 12 columns.
+                              - required type is :array
+
+* **columns**               -Bootstrap's grid system allows up to 12 columns across the page.
+                             - required type is :array
+
+* **colxs**                 -Extra small devices - screen width less than 576px.
+
+* **colsm**                 -Small devices - screen width equal to or greater than 576px.
+
+* **colmd**                 -Medium devices - screen width equal to or greater than 768px.
+
+* **collg**                 -Large devices - screen width equal to or greater than 992px.
+
+* **widget**                -This is object type value.the main purpose of binding UI related information.
+
+ -widget divided into 3 types such as a -customeTag,customeHtml,Card.
+
+ -data contains array type value.it has includes options as an inner array.
+
+ - options array used in a dropdown format.
+
+ **icon**  contains fa-user-o, fa fa-money, fa fa-book these three types of icon use in our app.
+                              
+ **label** is used to show important details of that particular card.
+                             
+ **Chart type** contains **line**,**Bar**,**Pie** this are three types used in our app.
+
+ * **line**- y-axis-label
+
+   -The label is present at the y-axis
+
+   -ex: Average Sales
+
+ * **line**- x-axis-label 
+
+   -The label is present at the x-axis
+
+   -ex :Date
+
+   * **fill**:                        It takes the boolean type of value either true or false
+
+   * **lineTension**:                 Bezier curve tension of the line.
+
+   * **backgroundColor**:             This is the CSS property of background color.
+
+   * **borderColor**:                 This is the border-color property of CSS .use to give color on a border.
+
+   * **borderCapStyle**:              The ends of lines are squared off at the endpoints. Default value.
+                                           ex:ctx.lineCap = "butt" || "round" || "square";
+
+   * **borderDash**:                  You can specify border length & spacing. E.g borderDash: [10,5].
+
+   * **borderDashOffset**:            It take alwase defualt value as 0.0
+                                           ex:ctx.lineDashOffset = value; 0.0
+
+   * **borderJoinStyle**:             There are three possible values for this property: "round", "bevel", and "miter". The default is "miter".
+
+   * **pointBorderColor**:            The border color for points.
+
+   * **pointBackgroundColor**:        The fill color for points.
+
+   * **pointBorderWidth**:            The width of the point border in pixels.
+
+   * **pointHoverRadius**:            The radius of the point when hovered.
+
+   * **pointHoverBackgroundColor**:   Point background color when hovered.
+
+   * **pointHoverBorderColor**:       Point border color when hovered.
+
+   * **pointHoverBorderWidth**:       Border width of point when hovered.
+
+   * **pointRadius**:                 The radius of the point shape. If set to 0, the point is not rendered.
+
+   * **pointHitRadius**:              The pixel size of the non-displayed point that reacts to mouse events.
+
+   * **chart type** type contains data.data is the inner array of chart type.
+
+   -In **chart type** contain data. data is an inner array. data contains displayField as a nester array.
+
+      -**displayField** contains x-axis as an ObjectId and y-axis as a total.
+
+ * **Bar**: when chart type is bar then contains the following parameter.
+    * **Bar**- y-axis-label
+     -The label is present on the y-axis.
+        ex: No.of Users.
+    * **Bar**- x-axis-label
+       -The label is present on the x-axis.
+        ex:User Types
+
+    * **backgroundColor**:             The bar background color.
+
+    * -**borderColor**  :              The bar border color.
+
+    * -**borderWidth**:                The bar border width (in pixels).
+
+    * -**hoverBackgroundColor**:       The bar background color when hovered.
+
+    * -**hover border color**:         when The bar border color when hovered.
+
+    -**the** widget contains an inner object as a **data**.
+
+    -**data** contains id,queryType,class,query,key
+
+    * **id** -should be unique.
+
+    * **queryType** -queryType include classtype query or function type query.
+
+    * **class**     -class contains main class name.
+
+    * **query**     -query contains selected time user count.
+
+    * **key**       -key must be unique. and it is a count. 
+      
+       -the widget contains another inner object as a **filter**.
+
+       -It contains queryType,class,query,key.
+
+        * **query type** - query type divided into two types of class type and function type.
+
+        * **class**      -functions/UniqueQuery.
+                             -here we use class type as a function.
+
+        * **query**      -This is an automatically generated query.
+                             -The main purpose of starting with # and end with #. and add in between **ObjectId** of that particular class.
+
+        * **key**        -key contains a total count of the user.
 
