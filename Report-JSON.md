@@ -1,15 +1,16 @@
 Report JSON Format
 ```yaml
 {
-  "rpTitle": "videos",                                              * Report titile is Videos.
+  "rpTitle": "videos",                                              * Report title is Videos.
   "rpDescription": "",                                              * report description nothing.
   "rpType": "List",                                                 * report type is list.
   "bgColor": "#fff",                                                * background color os white.
-  "allowExcelExport": true,                                         * allowExcelExport means all the report open inside excel sheet.                                                                
-  "isFilterCollapsible": true,                                      * Filterable collapsible set and collapsible children.
-  "showSerialNos": true,                                            * showSerialNos true means show number order successfully.
-  "allowSelectAll": false,                                          * allowSelectAll means not allow to sellect all feilds.
-  "VerticalViewOnMobile": false,                                    * VerticalViewOnMobile means do not show vertical format on mobile.
+  "allowExcelExport": true,                                         * used to allow or not allow excel export functionality.value should be true/false.                                                               
+  "isFilterCollapsible": true,                                      * used to show or hide filter row. the value should be true/false.
+  "showSerialNos": true,                                            * used to show or hide serial numbers on row level. the value should be true/false.
+  "allowSelectAll": false,                                          * used to show or hide checkbox on row level. The value should be true/false.
+  "VerticalViewOnMobile": false,                                    * used to display or not display vertical view on Mobile. the value should be true or 
+                                                                        false.
   "rows": [                                                         * one row is divided into 12 column .this is bootstrap grid sysytem ,row is a array 
                                                                         type value.
       "type": "HeaderPanel",                                        * row type contain the first HeaderPanel means all the information related header.
@@ -33,7 +34,8 @@ Report JSON Format
           "collg": "1",                                             * It occupies 1 column width out off 12  and displays on a desktop device.
           "colsm": "4",                                             * It occupies 33% width and displays on a tablet device.
           "widget": {                                               * widget is a object type feild.
-            "type": "CreateButton",                                 * widget type is CreateButton.
+            "type": "CreateButton",                                 * To Add new record display button based on their widget properties such as label, 
+                                                                      icon, className, etc...
             "bgcolor": "#fff",                                      * background color is white.
             "icon": "fa fa-plus",                                   * icon is fa-plus.
             "className": "btn btn-info btn-xs",                     * classname is button info extra small.
@@ -41,7 +43,7 @@ Report JSON Format
             "description": "",                                      * description is nothing.
             "data": [                                               * data is inner array of widget.
               {
-                "formid": "3aHPTyGq6T"                              * formid is 3aHPTyGq6T.
+                "formid": "3aHPTyGq6T"                              * objectId of form to edit data.formid is 3aHPTyGq6T.
               }
             ]
           }
@@ -56,7 +58,7 @@ Report JSON Format
           "colmd": "",                                              * This is the medium column system means display on a laptop device.
           "collg": "",                                              * This is the large column system means display on a desktop device.
           "widget": {                                               * this is the object type widget field.
-            "type": "CriteriaField",                                * widget type is CriteriaField.
+            "type": "CriteriaField",                                * default search query for Filter.widget type is CriteriaField.
             "filter": [                                             * this is the filter array inside the widget object.
               {
                 "whereCondition": {                                 * WHERE clause is used to extract only those records that fulfill a specified
@@ -66,10 +68,10 @@ Report JSON Format
                     "className": "_User",                           * classname is User.
                     "objectId": "#ucerId#"                          * objectId is ucerId means start with # and end with # type object.
                   },
-                  "#$or": [
+                  "#$or": [                                         * either execute wherecondition otherwise execute or condition.
                     {
-                      "Type": {
-                        "#$exists": false
+                      "Type": {                                     * this is inner object of or condition.                                            
+                        "#$exists": false                           * type exists then it always returns false.
                       }
                     },
                     {
@@ -77,7 +79,8 @@ Report JSON Format
                     }
                   ]
                 },
-                "aggregateKey": []                                * this is array type combination of column key.
+                "aggregateKey": []                                * aggregateKey is used to create group total query.this is array type combination of 
+                                                                     column key.
               }
             ]
           }
@@ -91,7 +94,8 @@ Report JSON Format
             "id": "TextBox3964",                                 * id for unique identification.
             "dataType": "String",                                * datatype is string.
             "bgColor": "#ffffff",                                * background color is white.
-            "inputType": "MobileNumber/AutoCapitalise",          * inputType is MobileNumber/AutoCapitalise.
+            "inputType": "MobileNumber/AutoCapitalise",          * used for mobile number search validation. if you use MobileNumber than defaultcountry 
+                                                                    is mandatory./used for input value display in Uppercase Letter.
             "defaultcountry": "in",                              * defaultcountry type is india.
             "minLength": 1,                                      * minLength is 1.
             "maxLength": 10,                                     * maxLength is 10.
@@ -107,7 +111,7 @@ Report JSON Format
                     "#$options": "i"                             * then option return i.
                   }
                 },
-                "aggregateKey": ""
+                "aggregateKey": ""                               * aggregate key is used to create group total query.
               }
             ],
             "placeholder": ""
@@ -151,10 +155,10 @@ Report JSON Format
                     "objectId": "#searchptr#"                   * objectId is start with # and end with # and inside searchptr as a pointer field.
                   }
                 },
-                "aggregateKey": ""
+                "aggregateKey": ""                              * aggregate key is used to create group total query.
               }
             ],
-            "placeholder": ""
+            "placeholder": "" 
           }
         },
         {
@@ -162,7 +166,7 @@ Report JSON Format
           "colmd": "3",                                       * It occupies 3 column width out off 12 and displays on a laptop device.
           "collg": "3",                                       * It occupies 3 column width out off 12 and displays on a desktop device.
           "widget": {                                         * this is the object type field.
-            "type": "StaticDropdown",                         * widget type is StaticDropdown.
+            "type": "StaticDropdown",                         * used to create static dropdown list. widget type is StaticDropdown.
             "id": "DropDown3395",                             * id is DropDown3395.
             "dataType": "String",                             * dataType is string.
             "bgColor": "bg-b-green",                          * bgColor is green.
@@ -185,7 +189,7 @@ Report JSON Format
                 "whereCondition": {                            * whereCondition is the object type field inside filter array.
                   "VideoPaidType": "#VideoPaidType#"           * start with # and end with # VideoPaidType
                 },
-                "aggregateKey": ""
+                "aggregateKey": ""                             * aggregate key is used to create group total query.
               }
             ],
             "placeholder": ""
@@ -225,7 +229,7 @@ Report JSON Format
                                 "filter": [                     * filter is the array type field inside the widget object.
                                     {
                                         "query": "Sale_Date",    * query is sale date.
-                                        "aggregateKey": ""
+                                        "aggregateKey": ""       * aggregate key is used to create group total query.
                                     }
                                 ]
                             }
@@ -251,13 +255,13 @@ Report JSON Format
                   }
                 },
                 "keys": [                                         * keys is array type value inside the widget object.
-                  "CoursePtr.CourseTitle",                        * 
-                  "SubjectsPtr.SubjectName",
-                  "VideoName",
-                  "VideoPaidType",
-                  "VideoLogo",
-                  "VideoUrl",
-                  ""
+                  "CoursePtr.CourseTitle",                        * access CourseTitle value by using pointer data type.
+                  "SubjectsPtr.SubjectName",                      * access SubjectName value by using Su.bjectsPtr
+                  "VideoName",                                    * keys array contain VideoName.
+                  "VideoPaidType",                                * keys array contain VideoPaidType.
+                  "VideoLogo",                                    * keys array contain VideoLogo.
+                  "VideoUrl",                                     * keys array contain VideoUrl.
+                  ""                                              * return blank value.
                 ]
               }
             ]
@@ -266,8 +270,7 @@ Report JSON Format
       ]
     },
     {
-      "type": "BodyPanel",                                         * row type contain the third BodyPanel means all the information related body of the 
-                                                                         app.
+      "type": "BodyPanel",                                         * To display body of report.
       "columns": [                                                 * this is the third column in the row. this is an array type value.                                  
         {
           "colxs": "12",                                           * It occupies 100% width and displays on a mobile device.
@@ -277,10 +280,10 @@ Report JSON Format
             "type": "table",                                       * widget type is table.
             "columns": [                                           * this is inner array type field inside widget.
               {
-                "displayName": "User Name",                        * displayName is User Name.
-                "columnName": "#Title #Name",                      * columnName is  Title #Name.                   
-                "alignment": "center",                             * alignment is center.
-                "format": "",                                      * format is blank.
+                "displayName": "User Name",                        * to display heading of column name.displayName is User Name.
+                "columnName": "#Title #Name",                      * to access field data from object.columnName is  Title #Name.                   
+                "alignment": "center",                             * to align text in cell use left/right/center.alignment is center.
+                "format": "",                                      * to display column data in special format e.g. image,ddmmyy,etc.format is blank.
                 "round": "",                                       * round is blank.
                 "fontsize": 12,                                    * fontsize is 12.                                
                 "bold": null,                                      * bold is null.
@@ -289,30 +292,31 @@ Report JSON Format
                 "fontcolor": ""                                    * fontcolor is blank.            
               },
               {
-                "displayName": "Startdatetime",                    * displayName is Startdatetime.
-                "columnName": "Startdatetime",                     * columnName is Startdatetime.
-                "alignment": "left",                               * alignment is left.
-                "format": "mmddyy",                                * date format is mmddyy.
+                "displayName": "Startdatetime",                    * to display heading of column name.displayName is Startdatetime.
+                "columnName": "Startdatetime",                     * to access field data from object.columnName is Startdatetime.
+                "alignment": "left",                               * to align text in cell use left/right/center.alignment is left.
+                "format": "mmddyy",                                * to display column data in special format e.g. image,ddmmyy,etc.date format is 
+                                                                      mmddyy.
                 "round": "",                                       * round is blank.
                 "bgcolor": "",                                     * bgcolor is blank.
                 "fontcolor": ""                                    * fontcolor is blank.
               },
               {
-                "displayName": "Price",                            * displayName is price.
-                "columnName": "Price",                             * columnName is price.
-                "alignment": "right",                              * alignment is right.
-                "format": "INR",                                   * format in rupees.
+                "displayName": "Price",                            * to display heading of column name.displayName is price.
+                "columnName": "Price",                             * to access field data from object.columnName is price.
+                "alignment": "right",                              * to align text in cell use left/right/center.alignment is right.
+                "format": "INR",                                   * to display column data in special format e.g. image,ddmmyy,etc.format in rupees.
                 "round": "",                                       * round nothing.
                 "bgcolor": "",                                     * bgcolor nothing.
                 "fontcolor": ""                                    * fontcolor nothing.
               },
               {
-                "displayName": "EmailOptOut",                      * displayName is EmailOptOut.
-                "columnName": "EmailOptOut",                       * columnName is EmailOptOut.
-                "alignment": "center",                             * alignment is center.
-                "format": "boolean",                               * format is boolean.                      
+                "displayName": "EmailOptOut",                      * to display heading of column name.displayName is EmailOptOut.
+                "columnName": "EmailOptOut",                       * .to access field data from objectcolumnName is EmailOptOut.
+                "alignment": "center",                             * to align text in cell use left/right/center.alignment is center.
+                "format": "boolean",                               * to display column data in special format e.g. image,ddmmyy,etc.format is boolean.                      
                 "round": "",                                       * round nothing.
-                "displayValue": {                                  * displayValue is the inner object type field.
+                "displayValue": {                                  * {"true":"Paid","false":"Free"} displayValue is the inner object type field.
                   "true": "Active",                                * true is active.
                   "false": "In-active"                             * false is inactive.
                 },
@@ -323,10 +327,10 @@ Report JSON Format
                 "fontcolor": ""                                    * is nothing.
               },
               {
-                "displayName": "Course",                           * displayName is Course.
-                "columnName": "CoursePtr.CourseTitle",
-                 "alignment": "center",                            * alignment is center.
-                "format": "",                                      * format is nothing.
+                "displayName": "Course",                           * to display heading of column name.displayName is Course.
+                "columnName": "CoursePtr.CourseTitle",             * access columnName by using CoursePtr.CourseTitle
+                 "alignment": "center",                            * to align text in cell use left/right/center.alignment is center.
+                "format": "",                                      * to display column data in special format e.g. image,ddmmyy,etc.format is nothing.
                 "round": "",                                       * round is nothing.
                 "fontsize": 12,                                    * fontsize is 12.
                 "bold": null,                                      * bold is null.
@@ -335,10 +339,10 @@ Report JSON Format
                 "fontcolor": ""                                    * fontcolor is blank.
               },
               {
-                "displayName": "Logo",                             * displayName is logo.
-                "columnName": "VideoLogo",                         * columnName is VideoLogo.
-                "alignment": "center",                             * alignment is center.
-                "format": "image",                                 * format is image.
+                "displayName": "Logo",                             * to display heading of column name.displayName is logo.
+                "columnName": "VideoLogo",                         * to access field data from object.columnName is VideoLogo.
+                "alignment": "center",                             * to align text in cell use left/right/center.alignment is center.
+                "format": "image",                                 * to display column data in special format e.g. image,ddmmyy,etc.format is image.
                 "round": "",                                       * round blank.
                 "bgcolor": "",                                     * bgcolor blank.
                 "fontcolor": "",                                   * fontcolor blank.
@@ -346,9 +350,9 @@ Report JSON Format
                 "italic": null                                     * italic is null.
               },
               {
-                "displayName": "ColOther",                         * displayName is ColOther.
-                "columnName": "ColOther",                          * columnName is ColOther.
-                "alignment": "center",                             * alignment is center.
+                "displayName": "ColOther",                         * to display heading of column name.displayName is ColOther.
+                "columnName": "ColOther",                          * to access field data from object.columnName is ColOther.
+                "alignment": "center",                             * to align text in cell use left/right/center.alignment is center.
                 "format": "onedecimal/twodecimal/percent/USD/12hrtime/mmddyy/string",
                 "round": "",                                       * round is blank.
                 "bgcolor": "",                                     * bgcolor is blank.
@@ -366,14 +370,14 @@ Report JSON Format
                 "actionType": "Edit",                              * actionType is edit.             
                 "data": [                                          * this is the array type value inside actions array widget.
                   {
-                    "formId": "3aHPTyGq6T",                        * formId is 3aHPTyGq6T.
+                    "formId": "3aHPTyGq6T",                        * objectId of form to edit data.formId is 3aHPTyGq6T.
                     "class": "elearning_Videos"                    * class use elearning_Videos.
                   }
                 ]
               },
               {
-                "isBulk": false,
-                "isRowLevel": true,
+                "isBulk": false,                                   * to perform bulk level ui action
+                "isRowLevel": true,                                * to perform row level ui action
                 "label": "",                                       * label nothing.
                 "icon": "fa fa-trash",                             * delete icon.
                 "btnCss": "btn btn-danger btn-xs",                 * denger extra small button.
@@ -385,13 +389,13 @@ Report JSON Format
                 ]
               },
               {
-                "isBulk": false,
-                "isRowLevel": true,
+                "isBulk": false,                                   * to perform bulk level UI action
+                "isRowLevel": true,                                * to perform row-level UI action
                 "actionType": "UIAction",                          * actionType is UIAction.
                 "label": "Build apk",                              * label is Build apk.
-                "componentType": "edit",                           * componentType is edit.
+                "componentType": "edit",                           * sendSms/form/report/edit.componentType is edit.
                 "componentId": "T9l3lSGkaH",                       * componentId is T9l3lSGkaH.
-                "functionName": "BuildAppConfig",                  * functionName is BuildAppConfig.
+                "functionName": "BuildAppConfig",                  * function name to perform action on data.functionName is BuildAppConfig.
                 "icon": "fa fa-money",                             * icon is fa-money.
                 "btnCss": "btn btn-primary btn-xs",                * button use as a primary extra small.
                 "modalWidth": "100",                               * modalWidth is 100.
@@ -400,9 +404,9 @@ Report JSON Format
                 "confirmMessage": "Are you sure to trigger apk?"   * confirm message is Are you sure to trigger apk?
               },
               {
-                "isBulk": false,
-                "isRowLevel": true,
-                "actionType": "UpdateColumnValue",                  * actionType is UpdateColumnValue.
+                "isBulk": false,                                    * to perform bulk level UI action
+                "isRowLevel": true,                                 * to perform row-level UI action
+                "actionType": "UpdateColumnValue",                  * to perform switch value.actionType is UpdateColumnValue.
                 "fieldName": "EmailOptOut",                         * fieldName is EmailOptOut.
                 "class": "crm_Contact",                             * class is crm_Contact.
                 "values": [                                         * this is an array type field inside action array.
@@ -438,85 +442,85 @@ Report JSON Format
                 "label": null,                                      * label is null.
                 "icon": "fa fa-eye",                                * icon is fa-eye.
                 "btnCss": "btn btn-info btn-xs",                    * button info extra small.
-                "actionType": "View",                               * 
-                "data": [
+                "actionType": "View",                               * actionType is view.
+                "data": [                                           * data is an inner array of widgets.
                   {
-                    "formId": "K1bdJtyUc7",
-                    "class": "elearning_BuildConfig"
+                    "formId": "K1bdJtyUc7",                         * objectId of form to edit data.formId is K1bdJtyUc7.
+                    "class": "elearning_BuildConfig"                * class is elearning_BuildConfig.
                   }
                 ]
               },
               {
-                "isBulk": false,
-                "isRowLevel": true,
-                "label": "",
-                "icon": "fa fa-trash",
-                "btnCss": "btn btn-danger btn-xs",
-                "actionType": "CustomFunctions",
-                "functionName": "fn_deleteredeem",
-                "class": "",
+                "isBulk": false,                                    * to perform bulk level UI action
+                "isRowLevel": true,                                 * to perform row level ui action
+                "label": "",                                        * label is blank.
+                "icon": "fa fa-trash",                              * icon is fa-trash.
+                "btnCss": "btn btn-danger btn-xs",                  * button denger extra small.
+                "actionType": "CustomFunctions",                    * to perform Custom Functionality on data.actionType is CustomFunctions.
+                "functionName": "fn_deleteredeem",                  * function name to perform action on data.functionName is fn_deleteredeem. 
+                "class": "",                                        * class is nothing.
                 "confirmMessage": "Are you sure you want to delete this record."
               }
             ],
-            "aggregaterow": [
+            "aggregaterow": [                                       * this is the array inside the widget.
               {
-                "aggregaterowlabel": "Fee Balance",
-                "alignment": "left",
-                "fontsize": "18",
+                "aggregaterowlabel": "Fee Balance",                 * aggregaterowlabel is Fee Balance.
+                "alignment": "left",                                * to align text in cell use left/right/center.alignment is left.
+                "fontsize": "18",                                   * fontsize is 18.
                 "bold": true,
                 "italic": false,
-                "bgcolor": "",
-                "fontcolor": "",
-                "values": [
+                "bgcolor": "",                                      * bgcolor is nothing.
+                "fontcolor": "",                                    * fontcolor is nothing.
+                "values": [                                         * values is the inner array inside aggregaterow array.
                   {
-                    "columnno": 11,
-                    "aggregationType": "total",
-                    "aggregateKey": "BalanceFees",
+                    "columnno": 11,                                 * columnno is 11.        
+                    "aggregationType": "total",                     * aggregationType is total.
+                    "aggregateKey": "BalanceFees",                  * aggregateKey is used to create group total query.aggregateKey is BalanceFees. 
                     "defaultAggregateQuery": "{\"condition\":\"match={'CreatedBy':'#currentUserId#'}&group={'objectId':'BranchId','total':{'$sum':'$BalanceFees'}}\",\"className\":\"careerhub_TblStudent\"}"
                   }
                 ]
               }
             ],
-            "settings": [],
-            "pagination": {
-              "currentPage": 1,
-              "recordsPerPage": 10,
-              "upperPageBound": 5,
-              "lowerPageBound": 0,
+            "settings": [],                                        * this is the array type field.
+            "pagination": {                                        * this is object type field.
+              "currentPage": 1,                                    * currentPage is 1.
+              "recordsPerPage": 10,                                * recordsPerPage is 10.
+              "upperPageBound": 5,                                 * upperPageBound is 5.
+              "lowerPageBound": 0,                                 * lowerPageBound is 0.
               "isPrevBtnActive": false,
               "isNextBtnActive": false,
-              "pageBound": 5
+              "pageBound": 5                                       * pageBound is 5.
             },
-            "bgColor": "#FF5370",
-            "label": "",
-            "description": "",
-            "data": [
+            "bgColor": "#FF5370",                                  * background color property.
+            "label": "",                                           * label is nothing.
+            "description": "",                                     * description is nothing.
+            "data": [                                              * this is array type field inside widget.
               {
-                "class": "elearning_Videos",
-                "whereCondition": {
-                  "CreatedBy": {
-                    "__type": "Pointer",
-                    "className": "_User",
-                    "objectId": "#ucerId#"
+                "class": "elearning_Videos",                       * class is elearning_Videos.
+                "whereCondition": {                                * whereCondition is object type field inside data array.
+                  "CreatedBy": {                                   * CreatedBy is object type value inside where condition.
+                    "__type": "Pointer",                           * type is pointer.
+                    "className": "_User",                          * class name is User.
+                    "objectId": "#ucerId#"                         * objectId start with # and end with #.
                   },
-                  "#$or": [
+                  "#$or": [                                        *  either execute wherecondition otherwise execute or condition.
                     {
-                      "Type": {
-                        "#$exists": false
+                      "Type": {                                    * this is inner object of or condition.
+                        "#$exists": false                          * type exists then it always returns false.
                       }
                     },
                     {
-                      "Type": "Video"
+                      "Type": "Video"                              * type is video.
                     }
                   ]
                 },
-                "keys": [
-                  "CoursePtr.CourseTitle",
-                  "SubjectsPtr.SubjectName",
-                  "VideoName",
-                  "VideoPaidType",
-                  "VideoLogo",
-                  "video URL"
+                "keys": [                                          * this is an array type field.
+                  "CoursePtr.CourseTitle",                         * access CourseTitle value by using pointer data type.
+                  "SubjectsPtr.SubjectName",                       * access SubjectName value by using Su.bjectsPtr
+                  "VideoName",                                     * keys array contain VideoName.
+                  "VideoPaidType",                                 * keys array contain VideoPaidType.
+                  "VideoLogo",                                     * keys array contain VideoLogo.
+                  "video URL"                                      * keys array contains a video URL.
                 ]
               }
             ]
@@ -530,18 +534,12 @@ Report JSON Format
 <br/>
 Descriptions
 <br/>
-<b>allowExcelExport :</b> - used to allow or not allow excel export functionality.value should be true/false. <br/>
-<b>isFilterCollapsible :</b>- used to show or hide filter row. value should be true/false. <br/>
-<b>showSerialNos :</b> - used to show or hide serial numbers on row level. value should be true/false. <br>
-<b>allowSelectAll :</b> - used to show or hide checkbox on row level. Value should be true/false. <br/>
-<b>VerticalViewOnMobile :+1: </b> - used to display or not display vertical view on Mobile. value should be true or false. <br/>
 <b>row:</b> array of type and columns object. <br/>
 type : 1. HeaderPanel  2. FilterPanel  3. BodyPanel
 <br/>
 1. <b>HeaderPanel:</b> It is used to display title of report and add button to add record. <br>
   In HeaderPanel sub widget - HeaderTag and CreateButton <br/>
 a. HeaderTag : Heading of the report <br/>
-b. CreateButton : To Add new record display button based on their widget properties such as label, icon, className, etc...<br>
  In data --> formId - to display form in modal<br>
 
 2. <b>FilterPanel</b>: used to filter records as per selected values. Filters option as follows:<br/>
@@ -558,9 +556,6 @@ b. CreateButton : To Add new record display button based on their widget propert
 id - it is mandatory and unique.<br>
 dataType - String/Boolean/Number<br>
 inputType - it is optional property. value - MobileNumber / AutoCapitalise. <br>
-      * MobileNumber - used for mobile number search validation. if you use MobileNumber than defaultcountry is mandatory.<br>
-      * AutoCapitalise - used for input value display in Uppercase Letter.<br>
-
 value key - it is mandatory. it used to create search condition query.<br>
 filter - it is mandatory. It used to create a search textbox criteria query. In where condition object start with and end with # replace with extended class property value.<br>
 
@@ -580,21 +575,14 @@ id - it is mandatory and unique. <br>
 datatype - String/Number/Boolean <br>
 data - to bind and display list options use name and value property. name property bind with displaykey value and value property bind with valuekey property. <br>
 filter - to create search query depends on selected value and selected value replace with start and end with # when datatype is String & number and if datatype is Boolean it  replace with 0. <br>
-<hr>
-3. <b>CriteriaField </b>: default search query for Filter.
-<hr>
 4.<b>FormDate</b> : to create between date query it create from date query depends on valueKey.<br><hr>
-5. <b> ToDate </b>: to create between date query it create to date query depands on valuekey. filter is used to merge from date and to date value and it create search query. aggregateKey is used to create group total query. <br/><hr>
+5. <b> ToDate </b>: to create between date query it create to date query depands on valuekey. filter is used to merge from date and to date value and it create search query.  <br/><hr>
 6. <b>Button </b>:  To create main query <hr>
 <br>
-3. <b>BodyPanel<b>: To display body of report.<br>
 <b>type</b>:BodyPanel widget contains two types. <br> a. table <br/> b.kanban <br>
 
 <b> columns </b>: array of display column format. this array contain following properties:<br>
-a. displayName - to display heading of column name <br>
 b. columnName - to access field data from object e.g. "Email". To merge no. of column in single column use # prefix with column name e.g. "#FirstName #LastName". To get pointer value use period symbol in column name e.g. "UserId.Name".<br>
-c.alignment - to align text in cell use left/right/center <br>
-d. format - to display column data in special format e.g. image,ddmmyy,etc. <br>
 <table>
 <tr>
 <th>To display image format</th>
@@ -643,12 +631,6 @@ d. format - to display column data in special format e.g. image,ddmmyy,etc. <br>
 </tr>
 <tr>
 <th>To display boolean value in meaning full text</th>
-<td>boolean <br>
-"displayValue":{"true":"Paid","false":"Free"}
-</td>
-<td>"format":"boolean" <br>
-"displayValue":{"true":"Paid","false":"Free"}
-</td>
 </tr>
 </table>
 e. fontsize,bold,italic,bgcolor,fontcolor - these properties used for font styles. <br>
@@ -696,7 +678,6 @@ e. fontsize,bold,italic,bgcolor,fontcolor - these properties used for font style
 </td>
 <td>
 actionType - Edit <br>
-formId -  objectId of form to edit data,<br>
 class - to get data from class to edit and save
 </td>
 </tr>
@@ -746,14 +727,6 @@ UIAction - to perform row/bulk level ui action
                                     }
 </td>
 <td>
-componentType - sendSms/form/report/edit
-</td>
-</tr>
-<tr>
-<th>
-CustomFunctions  - to perform Custom Functionality on data
-</th>
-<td>
   {
                                         "isBulk": false,
                                         "isRowLevel": true,
@@ -768,7 +741,6 @@ CustomFunctions  - to perform Custom Functionality on data
 </td>
 <td>
 "actionType": "CustomFunctions",<br>
-                                        "functionName"- function name to perform action on data
 </td>
 </tr>
 <tr>
@@ -803,20 +775,4 @@ UpdateColumnValue - to perform switch value
 <td></td>
 </tr>
 </table>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
