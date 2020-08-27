@@ -1,6 +1,6 @@
 ### VeiwDetail JSON
 
-```json
+```yaml
 {
     "objectId": "CzkMZevckz",
     "classname":"crm_Contact",
@@ -174,9 +174,10 @@
     "allowPrint": false
 }
 
-```json
-and add report json following action:
+```
 
+and add report json following action:
+```yaml
 {
     "label": null,
     "icon": "fa fa-eye",
@@ -189,3 +190,4 @@ and add report json following action:
         }
     ]
 }
+```
