@@ -18,3 +18,9 @@
     "confirmMessage": "Are you sure you want to change"
     }
 ```
+
+### Use case I:
+   * `componentId` and functionName is not defined
+   * `class` property is array type which contain class name.
+   * to insert record in database classes use FIFO policy.
+   
