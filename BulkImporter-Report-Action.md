@@ -29,4 +29,4 @@
    * use `formId` to open form; these form data send to server side through declared `functionName` value.
    * from server side response insert into excel imported data in every row
    * Server side function such like that:
-   * [https://nxgcreator.s3.ap-south-1.amazonaws.com/Screenshot%20from%202020-10-12%2017-06-44_2020-10-12T11%3A41%3A45.089Z.png](Server Side Image)
+   * `<a href="https://nxgcreator.s3.ap-south-1.amazonaws.com/Screenshot%20from%202020-10-12%2017-06-44_2020-10-12T11%3A41%3A45.089Z.png">(Server Side fnction code example)</a>
