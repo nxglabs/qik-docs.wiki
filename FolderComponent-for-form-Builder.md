@@ -35,25 +35,26 @@ const uiSchema = {
 **Note**
 - if you want to show folder list based on parent use parent property. for example if you to show folder as per course wise use following query and json format.
 ```javascript
-const jsonSchema = {
-  "title": "Batches",
-  "description": "",
-  "type": "object",
-  "required": [],
-  "properties": {
- "CoursePtr": {
+   const jsonSchema = {
+                "title": "Batches",
+                "description": "",
+                "type": "object",
+                "required": [],
+                "properties": {
+                "CoursePtr": {
                         "title": "Course",
                         "data": {
                             "class": "elearning_Course",
                             "displayKey": "CourseTitle",
                             "valueKey": "objectId",
-                            "query": "where={\"CreatedBy\":{\"__type\": \"Pointer\",\"className\": \"_User\", \"objectId\": \"#ucerId#\"}}&keys=CourseTitle",
+                            "query": "where={\"CreatedBy\":{\"__type\": \"Pointer\",\"className\": \"_User\", \"objectId\": 
+                                \"#ucerId#\"}}&keys=CourseTitle",
                             "isPointer": true,
                             "helpbody": "",
                             "helplink": ""
                         }
                     },
-   "ParentFolder": {
+                   "ParentFolder": {
                         "type": "string",
                         "title": "Folder Name",
                         "parent": "CoursePtr",
@@ -65,19 +66,20 @@ const jsonSchema = {
                             "FolderDescription": "VideoDesc",
                             "ParentFolderField": "ParentFolder",
                             "FormId": "RG8F6aXq8z",
-                            "Query": "where={\"CoursePtr\":{\"__type\": \"Pointer\", \"className\": \"elearning_Course\", \"objectId\": \"#objectId#\"},\"Type\":\"Folder\",\"ParentFolder\":{\"$exists\":false}}&order=-createdAt"
+                            "Query": "where={\"CoursePtr\":{\"__type\": \"Pointer\", \"className\": \"elearning_Course\", \"objectId\": 
+                            \"#objectId#\"},\"Type\":\"Folder\",\"ParentFolder\":{\"$exists\":false}}&order=-createdAt"
                         }
                     }
-  }
-};
+                }
+          };
 
 const uiSchema = {
-  "CoursePtr": {
+       "CoursePtr": {
                     "ui:field": "Level1Dropdown"
                 },
-  "ParentFolder": {
-    "ui:field": "FolderComponent"
-  },
-};
+       "ParentFolder": {
+            "ui:field": "FolderComponent"
+           },
+          };
                  
 ```
