@@ -49,5 +49,5 @@ const uiSchema = {
                             "FormId": "RG8F6aXq8z",
                             "Query": "where={\"CoursePtr\":{\"__type\": \"Pointer\", \"className\": \"elearning_Course\", \"objectId\": \"#objectId#\"},\"Type\":\"Folder\",\"ParentFolder\":{\"$exists\":false}}&order=-createdAt"
                         }
-```
                     }
+```
