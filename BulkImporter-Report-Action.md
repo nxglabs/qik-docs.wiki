@@ -1,6 +1,6 @@
 ### `BulkImporter' Report action
 
-```json
+```javascript
     {
       "isBulk": true,
       "isRowLevel": false,
