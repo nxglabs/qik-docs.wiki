@@ -10,7 +10,9 @@
       "label": "",
       "componentType": "BulkImporter",
       "formId": "3V3h8AlVJJ",
-      "functionName": "fnTestDeal",                    
+      "functionName": "fnTestDeal", 
+      "sampleFileLink":"http:\\file.exl",     // excel sample File download link
+      "helpHtmlText:"<p>Some Points"</p>,     // important guidelines for import file in HTML format
       "class": [
                 "crm_Deal"
                ],
