@@ -130,6 +130,7 @@ Report JSON Format
             "description": "",                                  * description is nothing.
             "displayKey": "CourseTitle",                        * displayKey is CourseTitle.
             "valueKey": "objectId",                             * valueKey is objectId.
+            "parent":"DropDown3",                               * dropdown list depends on parent dropdown (imp:data binding Query is required based on parent value)
             "data": [                                           * data is array type feild inside widget.
               {
                 "class": "elearning_Course",                    * here we use class as a elearning_Course.
