@@ -11,6 +11,7 @@ Report JSON Format
   "allowSelectAll": false,                                          * used to show or hide checkbox on row level. The value should be true/false.
   "VerticalViewOnMobile": false,                                    * used to display or not display vertical view on Mobile. the value should be true or 
                                                                         false.
+"hideActionsAfter":4,                                               * hide actions button or show action in three dot button click
   "rows": [                                                         * one row is divided into 12 column .this is bootstrap grid sysytem ,row is a array 
                                                                         type value.
       "type": "HeaderPanel",                                        * row type contain the first HeaderPanel means all the information related header.
