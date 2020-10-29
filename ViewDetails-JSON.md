@@ -73,6 +73,18 @@
                                 "fontcolor": ""
                             },
                             {
+                                "displayName": "Option4",
+                                "columnName": "Opt4",
+                                "class": "col-md-6",
+                                "format": "html",
+                                "round": "",
+                                "fontsize": 12,
+                                "bold": null,
+                                "italic": null,
+                                "bgcolor": "",
+                                "fontcolor": ""
+                            },
+                            {
                                 "displayName": "City",
                                 "columnName": "City",
                                 "alignment": "center",
