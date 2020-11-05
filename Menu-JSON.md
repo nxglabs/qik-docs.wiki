@@ -14,6 +14,14 @@ Menu json format:
             "objectId": "qZtSD81EOc"                             * objectId is a unique identifier for each saved object.
         },
         {
+            "icon": "fas fa-tachometer-alt",                     * This is the tachometer icon . show as a dashboard menu.
+            "title": "Micro App",                                * menu title is dashboard.
+            "target": "_self",                                   * Opens the linked document in the same frame as it was clicked.
+            "pageType": "microapp",                              * pageType is dashboard.
+            "description": "",                                   * description is null.
+            "objectId": "http://google.in"                       * objectId is a unique identifier for each saved object.
+        },
+        {
             "icon": "far fa-address-card",                       * fa-address-card icon.
             "title": "Contacts",                                 * menu title is  Contacts.              
             "target": "_self",                                   * Opens the linked document in the same frame as it was clicked.
