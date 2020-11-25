@@ -249,13 +249,6 @@ Report JSON Format
             "filter": [                                           * filter is a array type fieldinside widget object.
               {
                 "class": "elearning_Videos",                      * class used here elearning_Videos.
-                "whereCondition": {                               * whereCondition is the object typ rfield inside filter array.
-                  "CreatedBy": {                                  * CreatedBy is a pointer value inside User class.
-                    "__type": "Pointer",                          * type is pointer.
-                    "className": "_User",                         * class name is User.
-                    "objectId": "#ucerId#"                        * object id is start with # and end with #.
-                  }
-                },
                 "keys": [                                         * keys is array type value inside the widget object.
                   "CoursePtr.CourseTitle",                        * access CourseTitle value by using pointer data type.
                   "SubjectsPtr.SubjectName",                      * access SubjectName value by using Su.bjectsPtr
@@ -523,7 +516,8 @@ Report JSON Format
                   "VideoPaidType",                                 * keys array contain VideoPaidType.
                   "VideoLogo",                                     * keys array contain VideoLogo.
                   "video URL"                                      * keys array contains a video URL.
-                ]
+                ],
+"order":"createdAt"
               }
             ]
           }
