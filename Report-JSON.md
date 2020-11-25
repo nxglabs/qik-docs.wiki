@@ -517,7 +517,7 @@ Report JSON Format
                   "VideoLogo",                                     * keys array contain VideoLogo.
                   "video URL"                                      * keys array contains a video URL.
                 ],
-"order":"createdAt"
+                "order":"createdAt"
               }
             ]
           }
