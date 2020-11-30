@@ -399,29 +399,33 @@ Report JSON Format
                 "confirmMessage": "Are you sure to trigger apk?"   * confirm message is Are you sure to trigger apk?
               },
               {
-                "isBulk": false,                                    * to perform bulk level UI action
-                "isRowLevel": true,                                 * to perform row-level UI action
-                "actionType": "UpdateColumnValue",                  * to perform switch value.actionType is UpdateColumnValue.
-                "fieldName": "EmailOptOut",                         * fieldName is EmailOptOut.
-                "class": "crm_Contact",                             * class is crm_Contact.
-                "values": [                                         * this is an array type field inside action array.
-                  {
-                    "value": "true",                                * value is true.
-                    "label": "Yes",                                 * label is yes.
-                    "btnCss": null,                                 * btn null.
-                    "icon": null,                                   * icon is null.
-                    "confirmMessage": null                          * confirmMessage is null.
-                  },
-                  {
-                    "value": "false",                               * value is false.
-                    "label": "No",                                  * label is know.
-                    "btnCss": "btn btn-info btn-xs",                * button info extra small.
-                    "icon": "fa fa-square-o",                       * icon is square-o.
-                    "confirmMessage": ""                            * confirmMessage is blank.
-                  }
-                ]
-              },
-              {
+                                "isBulk": false,
+                                "isRowLevel": true,
+                                "actionType": "UpdateColumnValue",
+                                "fieldName": "IsPublished",
+                                "class": "test_TestInfo",
+                                "values": [
+                                    {
+                                        "value": true,
+                                        "label": "Publish Test",
+                                        "disabled":false,                  // button disabled true or false
+                                        "functionName": "PublishTest",    //Optional (if you want to execute custom function)
+                                        "btnCss": "btn btn-primary btn-xs",
+                                        "icon": "fas fa-rocket",
+                                        "confirmMessage": "Are you sure to Proceed!"
+                                    },
+                                    {
+                                        "value": false,
+                                        "label": "Published",
+                                        "functionName": "",          //Optional
+                                        "disabled":true,
+                                        "btnCss": "btn btn-success btn-xs",
+                                        "icon": "fas fa-check-circle",
+                                        "confirmMessage": "Are you sure to Proceed!"
+                                    }
+                                ]
+                            },          
+  {
                 "label": null,                                      * label is null.
                 "icon": "fa fa-eye",                                * icon is label.
                 "btnCss": "btn btn-info btn-xs",                    * button info extra small.
