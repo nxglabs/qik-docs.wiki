@@ -1,12 +1,9 @@
 Appinfo JSON used for Application configuration setup. 
 
-
 ### JSON Format
 
 ```jsonc
 {
-
-    
     "appname": "elearning", 
     "version": "0.1", 
     "googleClietId": "",
