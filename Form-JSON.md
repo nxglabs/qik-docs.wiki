@@ -342,17 +342,28 @@
 ```
 
 <details>
-<summary>I could use some help...</summary>
+<summary>ImageUpload</summary>
 <p>
 
-```c#
-public class Order
-{
-    public int OrderId { get; set; }
-    public int CustomerId { get; set; }
-
-    public List<int> Products { get; set; }
+```javascript
+const JSONSchema= {
+ "ProfilePic": {
+                        "type": "string",
+                        "title": "Profile Pic",
+                        "filetypes": [
+                            "jpg",
+                            "png"
+                        ],
+                        "fileSize": "1000",
+                        "exactSize": {
+                            "width": 220,
+                            "height": 220
+                        },
+                        "width": "",
+                        "helpbody": "",
+                        "helplink": ""
+                    }
 }
-\```
+```
 
 </p>
