@@ -1,4 +1,4 @@
-# Welcome to the app-creator documentation!
+# Welcome to the Qik App Creator documentation!
 
 
 JSON Format
