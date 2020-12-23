@@ -1,1 +1,10 @@
-Welcome to the app-creator documentation!
+# Welcome to the app-creator documentation!
+
+***
+
+JSON Format
+
+ 1. [Appinfo](https://github.com/nxglabs/qik-docs/wiki/1.-Appinfo-JSON-Format)
+ 2. [Report](https://github.com/nxglabs/qik-docs/wiki/2.-Report-JSON-Format)
+ 3. [Dashboard](https://github.com/nxglabs/qik-docs/wiki/3.-Dashboard-JSON)
+ 4. [Form](https://github.com/nxglabs/qik-docs/wiki/4.-Form-JSON)
