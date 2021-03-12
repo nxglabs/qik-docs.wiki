@@ -1,0 +1,220 @@
+**`Add query for level1Dropdown:`**
+jsonShecma:
+  "OrganizerUserPtr": {
+      "title": "OrganizerUserPtr",
+      "data": {
+        "class": "crm_Users",
+        "displayKey": "FirstName",
+        "valueKey": "objectId",
+        "query": "where={\"UserId\":{\"__type\": \"Pointer\",\"className\": \"_User\", \"objectId\": \"#ucerId#\"}}&keys=FirstName",
+        "isPointer": true,
+        "helpbody": "",
+        "helplink": ""
+      }
+    }
+
+uiSchema:
+
+"OrganizerUserPtr": {
+    "ui:field": "Level1Dropdown"
+  },
+  
+Example of multi selected fields:
+
+  "Participants": {
+      "type": "array",
+      "title": "Participants",
+      "data": {
+        "class": "crm_Users",
+        "displayKey": "FirstName",
+        "valueKey": "objectId",
+        "query": "keys=FirstName",
+        "isPointer": true,
+        "helpbody": "",
+        "helplink": ""
+      }
+    },
+
+"Participants": {
+    "ui:field": "MultiSelectField"
+  },
+
+Example of Autosuggest Advancetextbox:
+
+ "Company": {
+      "title": "Company",
+      "class": "crm_Company",
+      "component": "AutoSuggest",
+      "displayKey": "Name",
+      "valueKey": "objectId",
+      "query": "where={\"Name\":{\"$regex\":\"#Name#\",\"$options\":\"i\"}}&keys=Name"
+    },
+"Company": {
+    "ui:field": "AdvanceTextBox"
+  },
+
+Level2Dropdown: the first level depends on the parent example
+
+ "Contact": {
+      "title": "Contact",
+      "component": "AutoSuggest",
+      "class": "crm_Contact",
+      "displayKey": "Name",
+      "valueKey": "objectId",
+      "query": "where={\"Name\":{\"$regex\":\"#Name#\",\"$options\":\"i\"}}&keys=Name",
+      "isPointer": true,
+      "placeholder": "",
+      "helpbody": "",
+      "helpLink": ""
+    },
+    "Company": {
+      "parent": "Contact",
+      "title": "Company",
+      "data": {
+        "class": "crm_Contact",
+        "displayKey": "Company.Name",
+        "valueKey": "Company.objectId",
+        "query": "where={\"objectId\": \"#objectId#\"}&keys=Company.Name",
+        "isPointer": true,
+        "savePointerClass": "crm_Company"
+      }
+    },
+ "Contact": {
+    "ui:field": "AdvanceTextBox"
+  },
+  "Company": {
+    "ui:field": "Level2Dropdown"
+  },
+
+Add pointer with own class:
+
+ "DefaultPipeline": {
+      "type": "string",
+      "title": "Defualt Pipeline",
+      "data": {
+        "class": "crm_Pipeline",
+        "displayKey": "Name",
+        "valueKey": "objectId",
+        "query": "where={\"TenantId\": {\"__type\": \"Pointer\",\"className\": \"partners_Tenant\",\"objectId\": \"#TenantId.objectId#\"}}&keys=Name",
+        "isPointer": true,
+        "helpbody": "",
+        "helplink": ""
+      }
+    },
+
+ "DefaultPipeline": {
+    "ui:field": "Level1Dropdown"
+  },
+
+
+Add pointer as a hidden field:
+ "TenantId": {
+      "data": {
+        "valueKey": "TenantId",
+        "isPointer": false
+      }
+    }
+{
+  "TenantId": {
+    "ui:field": "HiddenField"
+  }
+}
+
+
+Add Foldercomponent:
+
+ "OrganizerUserPtr": {
+      "type": "pointer",
+      "title": "OrganizerUserPtr",
+      "parent": "Location",
+      "data": {
+        "ClassName": "crm_Company",
+        "FolderNameField": "Name",
+        "FolderTypeField": "Phone",
+        "FolderTypeValue": "Folder",
+        "FolderDescription": "Description",
+        "ParentFolderField": "PIN",
+        "FormId": "FLPsSjMuRe",
+        "Query": ""
+      }
+    },
+"OrganizerUserPtr": {
+    "ui:field": "FolderComponent"
+  },
+
+Add Level1Dropdown,Level2Dropdown:
+
+  "CoursePtr": {
+      "title": "Course",
+      "data": {
+        "class": "elearning_Course",
+        "displayKey": "CourseTitle",
+        "valueKey": "objectId",
+        "query": "where={\"CreatedBy\":{\"__type\": \"Pointer\",\"className\": \"_User\", \"objectId\": \"#ucerId#\"},\"IsDeleted\":{\"$exists\": false}}&keys=CourseTitle",
+        "isPointer": true,
+        "helpbody": "",
+        "helplink": ""
+      }
+    },
+    "SubjectsPtr": {
+      "title": "Subjects",
+      "parent": "CoursePtr",
+      "data": {
+        "class": "elearning_Subjects",
+        "displayKey": "SubjectName",
+        "valueKey": "objectId",
+        "query": "where={\"CoursePtr\": {\"__type\": \"Pointer\",\"className\": \"elearning_Course\",\"objectId\": \"#corese#\"},\"IsDeleted\":{\"$exists\": false}}&keys=SubjectName",
+        "isPointer": true,
+        "helpbody": "",
+        "helplink": ""
+      }
+    },
+
+"CoursePtr": {
+    "ui:field": "Level1Dropdown"
+  },
+  "SubjectsPtr": {
+    "ui:field": "Level2Dropdown"
+  },
+
+
+Add Parent folder:
+
+ "ParentFolder": {
+      "type": "string",
+      "title": "Folder",
+      "parent": "CoursePtr",
+      "data": {
+        "ClassName": "elearning_CourseMaterial",
+        "FolderNameField": "Name",
+        "FolderTypeField": "Type",
+        "FolderTypeValue": "Folder",
+        "FolderDescription": "Description",
+        "ParentFolderField": "ParentFolder",
+        "FormId": "9mHQhX38eH",
+        "Query": "where={\"CoursePtr\":{\"__type\":\"Pointer\",\"className\":\"elearning_Course\",\"objectId\":\"#IjFfaB905n#\"},\"Type\":\"Folder\",\"ParentFolder\":{\"$exists\":false}}&order=-createdAt"
+      }
+    },
+"ParentFolder": {
+    "ui:field": "FolderComponent"
+  },
+
+Add Pointer as a objectId:
+"Topic": {
+      "parent": "SubjectsPtr",
+      "type": "string",
+      "title": "Topic",
+      "data": {
+        "class": "elearning_Subjects",
+        "displayKey": "Topics",
+        "valueKey": "Topics",
+        "query": "where={\"objectId\": \"#SubjectsPtr#\"}&keys=Topics",
+        "isPointer": false,
+        "helpbody": "",
+        "helplink": ""
+      }
+    },
+"Topic": {
+    "ui:field": "Level3Dropdown"
+  },
+
