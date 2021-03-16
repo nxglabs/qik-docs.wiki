@@ -78,7 +78,7 @@ Then go to Classes menu  2) **Classes**
                           
 Then go to the Screens Menu 3) **Screens**
                             The screens section is divided into 3 types.
-                               a) Form
+                               1) Form
                                   First upon click on the **plus** icon.
                                   Enter Form Title: DemoFrom
                                   Select Class: DemoClass
@@ -169,6 +169,55 @@ Then go to the Screens Menu 3) **Screens**
                                       select description
                                       select parent folder.
                                       select folder form.
+
+                               2) **Report**
+                                 Click on the plus icon on the report.
+                                 Add the title of the report.
+                                 Select class of report.
+                                 Select report views either list or Kanban.
+                                 Then click on the **create** button.
+                                 Then load the report editing screen.
+                                 The report is divided into two sections.
+                                  Columns of that selected class and another one are dropable sections.
+                                  Whatever field we want we can drop on that fields on the drop bale section.
+                                  Then click on the **Done** button.
+                                  Then load the new report screen.
+                                  When we want to add a filter on the particular fields. then click on Add filter button.
+                                  Then choose a field.
+                                  Then choose Type,Textbox/Dropdown.
+                                  Then enter the title.
+                                  Then set a background color.
+                                  Then add a placeholder.
+                                  Then add whereConditions:
+                                    ex:  "FristNmae": {
+                                                     "#$regex": "#FristNmae#",
+                                                      "#$options": "i"
+                                                       }
+                                  Then click on the **create query **button.
+                                  Then click on the **submit** button.
+                                  We want to see this report then click on the **save** button.
+                                  Then click on the **preview** icon.
+                                  Same as in the dropdown type:
+
+                               3) Dashboard:
+                                 Click on the plus icon.
+                                 Add Title of the dashboard:
+                                 Then click on the **Create** button.
+                                 Then load the new screen.
+                                 We can add bar Chart, Pie Chart, Line Chart, Card, Table, List in the dashboard.
+                                 
+
+                                 
+                                
+                                  
+
+
+                                
+
+                  
+
+                                 
+
                                      
 
                                       
