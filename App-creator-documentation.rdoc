@@ -198,13 +198,136 @@ Then go to the Screens Menu 3) **Screens**
                                   We want to see this report then click on the **save** button.
                                   Then click on the **preview** icon.
                                   Same as in the dropdown type:
+                                  Add Actions in Report:
+                                  On the Report Properties page:
+                                  Click on add actions plus icon.
+                                  open Add custom Actions from:
+                                  Select Action Type:
+                                  Select Component as a class name:
+                                  Then click on submit button.
+                                 
 
-                               3) Dashboard:
+                               3) **Dashboard**:
                                  Click on the plus icon.
                                  Add Title of the dashboard:
                                  Then click on the **Create** button.
                                  Then load the new screen.
-                                 We can add bar Chart, Pie Chart, Line Chart, Card, Table, List in the dashboard.
+                                 We can add Bar Chart, Pie Chart, Line Chart, Card, Table, List in the dashboard.
+                                  a) **Card**: 
+                                     Drag the card and drop it into the dropable section.
+                                     Add basic properties:
+                                     Label:
+                                     Set background-color:
+                                     set card icon:
+                                     Add Bindings:
+                                     Select type:class/function
+                                     Select App name:
+                                     Select class name:
+                                     write a query:count=1;
+                                     key:count.
+                                     We can adjust the bootstrap grid here.
+                                     ex: How many cards are displayed in one row.
+                                     In our app, one row contains three cards.
+                                     Drag and drop one by one three cards in the same row.
+                                     Then click on the Save button.
+                                     Then click on the preview icon. or see our dashboard preview.
+                                  b) **Pie Chart**: 
+                                     Same drag and drop functionality for a card.
+                                     give label name:
+                                     Set Background Color:
+                                     Set Border Width:
+                                     Set Hover Border Color:
+                                     Set Border Color:
+                                     Set Hover Background Color:
+                                     Select Binding:
+                                     Select Type:class/function
+                                     Select App List:
+                                     Select Option as a class name:
+                                     Set X Axis label name:
+                                     Set Y Axis label name:
+                                     Query:Set query
+                                   
+                                   c) **Bar Chart**: Same as the Pie Chart.
+                                   
+                                   d) **Line Chart**:
+                                      Set label Name:
+                                      Set X-Axis Label name:
+                                      Set Y-Axis Label name:
+                                      Set Background Color:
+                                      Set Border Color:
+                                      Set Point Border Color:
+                                      Set Point Background Color:
+                                      Set Point Hover Background Color:
+                                      Set Point Hover Border Color:
+                                      Set Border Dash:
+                                      Set Point Border Width:
+                                      Set Point Hover Border Width:
+                                      Set Line Tension:
+                                      Set Border Dash Offset:
+                                      Set Point Radius:
+                                      Set Point Hover Radius:
+                                      Set Point Hit radius:
+                                      Set Line Fill:
+                                      Set Border Cap Style:
+                                      Set Border Join Style:
+                                      Choose **Binding**:
+                                        Select Type:class/function
+                                        App List:
+                                        Select Option as a class name:
+                                        Set X-Axis label name:
+                                        Set Y-Axis label name:
+                                        Set query:
+                                    
+                                     e) **Table**:
+                                       Give label name:
+                                       Set Background Color:
+                                       Set Bootstrap Table Type:
+                                       **Binding**:
+                                         Select Type:class/function
+                                         App List:
+                                         Select Option as a class name:
+                                         Set Query:
+                                     
+                                      f) **List**: List properties Same as the table properties.
+
+Then go to the Menus: 4) **Menus**:
+                       If we want to add any type of menu then we can use **Menus**
+                       Click on the **Add plus** button.
+                       Add Menu Title:
+                       Add menu type: side menu/Top menu
+                       Then go to the Menu box:
+                       And click on the particular menu edit button.
+                       When we click on the edit icon at the same time Add/Edit item menu edited:
+                       Give Title:
+                       Select page type:Dashboard,from,report.
+                       Select page Id:
+                       Select icon:
+                       Select Target: self/Blank.
+                       Then click on Add button then click on the Next button.
+
+Then go to   5) **Role** **Settings Menu**:
+                    At the time of app creation, we can set the role of User.
+                    Role Name *: this is the default role name of the user at the time of app creation.
+                    Default Screen Type *:Dashboard/From/Report.
+                    App Name *: our app name.
+                    Menu Id *:side menu/settings menu
+                    Default Screen Id *:  place here Our created dashboard name.
+                    Extended User Class *: We can add their extended class. This is an extended class field.
+                                           This is required at the time of login User.
+                    
+           
+                       
+                       
+
+                       
+
+                                        
+
+
+                                        
+                                      
+
+   
                                  
 
                                  
