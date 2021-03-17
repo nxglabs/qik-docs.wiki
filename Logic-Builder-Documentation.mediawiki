@@ -1,0 +1,301 @@
+
+Run at all times on 'afterSave' trigger of 'Notifications' class.
+
+
+try {
+    console.log("in af Notifications");
+    var topicName = request.object.get("Sendtouser");
+    var Title = request.object.get("Name");
+    var Message = request.object.get("Description");
+    var image = request.object.get("Image");
+    console.log("Sendtouser " + topicName);
+    var AppId = request.object.get("AppId").id;
+    const FindQuery = new Parse.Query("elearning_BuildConfig");
+    const Findresults = await FindQuery.get(AppId);
+    var MobAppName;
+    if (Findresults.length !== 0) {
+        MobAppName = Findresults.get("PackageName");
+        console.log("MobAppName " + MobAppName);
+    }
+    if (topicName !== "All") {
+        topicName = MobAppName + "_" + topicName;
+        var result = await sendNotification(request);
+    } else {
+        var topicName1 = MobAppName + "_" + "Free";
+
+        if (topicName1) {
+            topicName = topicName1;
+            var result = await sendNotification(request);
+        }
+        var topicName2 = MobAppName + "_" + "Paid";
+
+        if (topicName2) {
+            topicName = topicName2;
+            var result = await sendNotification(request);
+        }
+
+    }
+    function sendNotification(request) {
+
+        //--notify to topic
+        var body = {
+            //"fcmTokenKey": "AAAA6dXlzu8:APA91bG5OC7E4FWGOhoefyt-FZ4SPDKa2EFPjcHbNJZL6SCZNBHQBGzJ5eNp20q7NIvJJhKdi7IN-Jp7_LOlmPasGDagFbRa_oblRqffVcYZLL1JLimyxGXluiWciUZpMYn3oXjfcGqG",
+            "topicName": topicName,
+            "notificationTitle": Title,
+            "notificationMessage": Message,
+            "image": image
+        }
+        const options = {
+            url: serverUrl + "/functions/topicNotification",
+            method: "Post",
+            headers: {
+                "Content-Type": "application/json",
+                "X-Parse-Application-Id": APPID
+            },
+            body: body,
+            json: true
+        };
+
+        return new Promise(function (resolve, reject) {
+            Request(options, function (err, res, body) {
+
+                if (err) {
+                    console.log(err);
+                    return;
+                }
+                resolve(body);
+                console.log(body);
+            });
+        });
+    }
+
+
+
+
+    //console.log("Sendtouser "+topicName); 
+} catch (err) {
+    console.log("err in af  Notifications");
+    console.log(err);
+    return Promise.reject("Error:Result not found");
+}
+
+
+
+
+
+Run at all times on 'afterSave' trigger of 'TestQuestions' class.
+try {
+    console.log("in af TestQuestions");
+
+    Parse.initialize(APPID);
+    Parse.masterKey = masterKEY;
+    var Courseid = request.object.get("CoursePtr").id;
+    var Subjectsid = request.object.get("SubjectsPtr").id;
+    var currentid = request.object.id;
+    if (!request.original) {
+        console.log("Object being insert");
+        const FindSubjects = new Parse.Query("elearning_Subjects");
+        const Findresultubjects = await FindSubjects.get(Subjectsid, { useMasterKey: true });
+        var SubjectName;
+        if (Findresultubjects.length !== 0) {
+            SubjectName = Findresultubjects.get("SubjectName");
+            console.log(SubjectName);
+
+            const FindCourse = new Parse.Query("elearning_Course");
+            const FindresultCourse = await FindCourse.get(Courseid, { useMasterKey: true });
+            var CourseTitle;
+            if (FindresultCourse.length !== 0) {
+                CourseTitle = FindresultCourse.get("CourseTitle");
+                console.log(CourseTitle);
+            }
+            var Myclass = Parse.Object.extend("elearning_TestQuestions");
+            var query = new Parse.Query(Myclass);
+            await query.get(currentid, { useMasterKey: true }).then((object) => {
+                object.set("SubjectName", SubjectName);
+                object.set("CourseTitle", CourseTitle);
+                object.save(null, { useMasterKey: true }).then((response) => {
+                    console.log('elearning_TestQuestions Updated object', response);
+                }, (error) => {
+                    console.error('Error while updating elearning_TestQuestions object', error);
+                    return Promise.reject("Error:Result not found");
+                });
+            });
+        }
+    }
+
+} catch (err) {
+    console.log("err in af TestQuestions");
+    console.log(err);
+    return Promise.reject("Error:Result not found");
+}
+
+
+
+
+
+Run at all times on 'afterSave' trigger of 'TestInfo' class.
+try {
+    console.log("in af TestInfo!");
+    Parse.initialize(APPID);
+    Parse.masterKey = masterKEY;
+    var Courseid = request.object.get("CoursePtr").id;
+    var currentid = request.object.id;
+    var AppIdObj = request.object.get("AppId");
+    var TestTitle = request.object.get("TestTitle");
+    var TestDesc = request.object.get("TestDesc");
+    var Type = request.object.get("Type");
+    var IsPublished = request.object.get("IsPublished");
+    if (!request.original) {
+        console.log("Object being insert");
+        const FindCourse = new Parse.Query("elearning_Course");
+        const FindresultCourse = await FindCourse.get(Courseid, { useMasterKey: true });
+        var CourseTitle;
+        if (FindresultCourse.length !== 0) {
+            CourseTitle = FindresultCourse.get("CourseTitle");
+            console.log(CourseTitle);
+        }
+        var Myclass = Parse.Object.extend("elearning_TestInfo");
+        var query = new Parse.Query(Myclass);
+        await query.get(currentid, { useMasterKey: true }).then((object) => {
+
+            object.set("CourseTitle", CourseTitle);
+            object.save(null, { useMasterKey: true }).then((response) => {
+                console.log('elearning_TestInfo Updated object', response);
+            }, (error) => {
+                console.error('Error while updating elearning_TestInfo object', error);
+                return Promise.reject("Error:Result not found");
+            });
+        });
+
+        if (IsPublished == true) {
+            if (Type !== "Folder") {
+
+                var Title = 'New Test - "' + TestTitle + '"'
+                var Message = "Click to view details of the Test";
+                //var CreatedBy = request.object.get("CreatedBy");
+                //--insert in elearning_Notification
+                var NotificationsClass = Parse.Object.extend("elearning_Notifications");
+                //var Notificationsquery = new Parse.Query(NotificationsClass);
+                var Notificationsquery = new NotificationsClass();
+                Notificationsquery.set("AppId", AppIdObj);
+                Notificationsquery.set("Name", Title);
+                Notificationsquery.set("Description", Message);
+                //Notificationsquery.set("CreatedBy", CreatedBy);
+                Notificationsquery.set("Sendtouser", "All");
+                //Notificationsquery.set("Image", image);
+                await Notificationsquery.save(null, { useMasterKey: true }).then(
+                    (result) => {
+                        console.log('elearning_Notifications Object created');
+                        succResult = "success";
+
+                    },
+                    (err) => {
+                        console.log('Error while creating elearning_Notifications Object: ')
+                        console.log(err);
+
+                    });
+            }
+        }
+    }
+}
+catch (err) {
+    console.log("err in af TestInfo");
+    console.log(err);
+    return Promise.reject("Error:Result not found");
+}
+
+
+
+
+
+
+Run at all times on 'beforeDelete' trigger of 'CourseMaterial' class.
+try{
+    console.log( "in beforeDelete CourseMaterial");
+    console.log( JSON.stringify(request.object));
+    Parse.initialize(APPID);
+    Parse.masterKey = masterKEY;
+    var Type = request.object.get("Type");
+    var ParentFolder = request.object.get("ParentFolder");
+    var currentid = request.object.id;
+    console.log("currentid "+currentid);
+    var videopointer = { "__type": "Pointer", "className": "elearning_CourseMaterial", "objectId": currentid };
+    if (Type == "Folder") {
+        const FindQuery = new Parse.Query("elearning_CourseMaterial");
+        FindQuery.equalTo("ParentFolder", videopointer);
+        const Findresults = await FindQuery.find({ useMasterKey: true });
+        
+        if (Findresults.length !== 0) {
+            return Promise.reject("Error:Can't delete this folder,it contains records");
+        }
+    }
+}
+catch (err) {
+    console.log("err in beforeDelete CourseMaterial");
+    console.log(err);
+    return Promise.reject("Error:Result not found");
+}
+
+
+
+
+
+Run at all times on 'beforeDelete' trigger of 'Videos' class.
+try {
+    console.log("in beforeDelete Videos");
+    Parse.initialize(APPID);
+    Parse.masterKey = masterKEY;
+    console.log(JSON.stringify(request.object));
+    var Type = request.object.get("Type");
+    var ParentFolder = request.object.get("ParentFolder");
+    var currentid = request.object.id;
+    console.log("currentid "+currentid);
+    var videopointer = { "__type": "Pointer", "className": "elearning_Videos", "objectId": currentid };
+    if (Type == "Folder") {
+        const FindQuery = new Parse.Query("elearning_Videos");
+        FindQuery.equalTo("ParentFolder", videopointer);
+        const Findresults = await FindQuery.find({ useMasterKey: true });
+        
+        if (Findresults.length !== 0) {
+            return Promise.reject("Error:Can't delete this folder,it contains records");
+        }
+    }
+}
+catch (err) {
+    console.log("err in beforeDelete Videos");
+    console.log(err);
+    return Promise.reject("Error:Result not found");
+}
+
+
+
+
+
+To create validation functions, Cloud Code allows you to implement a **beforeSave** trigger for your class. 
+These triggers are run whenever an object is saved, and allow you to modify the object or completely reject a save. 
+For example, this is how you create a Cloud Code **beforeSave** trigger to make sure every user has an email address set:
+
+Ex 1): Parse.Cloud.beforeSave(Parse.User, request => {
+  const user = request.object;
+  if (!user.get("email")) {
+    throw "Every user must have an email address.";
+  }
+});
+
+Ex 2):
+var _ = require("underscore");
+Parse.Cloud.beforeSave("Post", request => {
+  var post = request.object;
+  var toLowerCase = function(w) { return w.toLowerCase(); };
+  var words = post.get("text").split(/\b/);
+  words = _.map(words, toLowerCase);
+  var stopWords = ["the", "in", "and"]
+  words = _.filter(words, function(w) {
+    return w.match(/^\w+$/) && !   _.contains(stopWords, w);
+  });
+  var hashtags = post.get("text").match(/#.+?\b/g);
+  hashtags = _.map(hashtags, toLowerCase);
+  post.set("words", words);
+  post.set("hashtags", hashtags);
+});
+
