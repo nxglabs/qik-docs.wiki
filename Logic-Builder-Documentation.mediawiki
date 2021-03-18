@@ -1,21 +1,18 @@
 
 Run at all times on 'afterSave' trigger of 'Notifications' class.
 
-
 try {
     console.log("in af Notifications");
     var topicName = request.object.get("Sendtouser");
     var Title = request.object.get("Name");
     var Message = request.object.get("Description");
     var image = request.object.get("Image");
-    console.log("Sendtouser " + topicName);
     var AppId = request.object.get("AppId").id;
     const FindQuery = new Parse.Query("elearning_BuildConfig");
     const Findresults = await FindQuery.get(AppId);
     var MobAppName;
     if (Findresults.length !== 0) {
         MobAppName = Findresults.get("PackageName");
-        console.log("MobAppName " + MobAppName);
     }
     if (topicName !== "All") {
         topicName = MobAppName + "_" + topicName;
@@ -28,7 +25,6 @@ try {
             var result = await sendNotification(request);
         }
         var topicName2 = MobAppName + "_" + "Paid";
-
         if (topicName2) {
             topicName = topicName2;
             var result = await sendNotification(request);
@@ -39,12 +35,12 @@ try {
 
         //--notify to topic
         var body = {
-            //"fcmTokenKey": "AAAA6dXlzu8:APA91bG5OC7E4FWGOhoefyt-FZ4SPDKa2EFPjcHbNJZL6SCZNBHQBGzJ5eNp20q7NIvJJhKdi7IN-Jp7_LOlmPasGDagFbRa_oblRqffVcYZLL1JLimyxGXluiWciUZpMYn3oXjfcGqG",
             "topicName": topicName,
             "notificationTitle": Title,
             "notificationMessage": Message,
             "image": image
         }
+//--api call
         const options = {
             url: serverUrl + "/functions/topicNotification",
             method: "Post",
@@ -68,11 +64,7 @@ try {
             });
         });
     }
-
-
-
-
-    //console.log("Sendtouser "+topicName); 
+ //console.log("Sendtouser "+topicName); 
 } catch (err) {
     console.log("err in af  Notifications");
     console.log(err);
@@ -82,13 +74,12 @@ try {
 
 
 
-
 Run at all times on 'afterSave' trigger of 'TestQuestions' class.
 try {
-    console.log("in af TestQuestions");
-
+    console.log("in TestQuestions");
     Parse.initialize(APPID);
     Parse.masterKey = masterKEY;
+//access values of params
     var Courseid = request.object.get("CoursePtr").id;
     var Subjectsid = request.object.get("SubjectsPtr").id;
     var currentid = request.object.id;
@@ -100,7 +91,6 @@ try {
         if (Findresultubjects.length !== 0) {
             SubjectName = Findresultubjects.get("SubjectName");
             console.log(SubjectName);
-
             const FindCourse = new Parse.Query("elearning_Course");
             const FindresultCourse = await FindCourse.get(Courseid, { useMasterKey: true });
             var CourseTitle;
@@ -124,7 +114,7 @@ try {
     }
 
 } catch (err) {
-    console.log("err in af TestQuestions");
+    console.log("err in TestQuestions");
     console.log(err);
     return Promise.reject("Error:Result not found");
 }
@@ -157,7 +147,6 @@ try {
         var Myclass = Parse.Object.extend("elearning_TestInfo");
         var query = new Parse.Query(Myclass);
         await query.get(currentid, { useMasterKey: true }).then((object) => {
-
             object.set("CourseTitle", CourseTitle);
             object.save(null, { useMasterKey: true }).then((response) => {
                 console.log('elearning_TestInfo Updated object', response);
@@ -166,10 +155,8 @@ try {
                 return Promise.reject("Error:Result not found");
             });
         });
-
         if (IsPublished == true) {
             if (Type !== "Folder") {
-
                 var Title = 'New Test - "' + TestTitle + '"'
                 var Message = "Click to view details of the Test";
                 //var CreatedBy = request.object.get("CreatedBy");
@@ -199,7 +186,7 @@ try {
     }
 }
 catch (err) {
-    console.log("err in af TestInfo");
+    console.log("err in TestInfo");
     console.log(err);
     return Promise.reject("Error:Result not found");
 }
@@ -237,6 +224,153 @@ catch (err) {
 }
 
 
+Run at all times on 'beforeDelete' trigger of 'TestInfo' class.
+try {
+    console.log("in beforeDelete TestInfo");
+    console.log(JSON.stringify(request.object));
+    Parse.initialize(APPID);
+    Parse.masterKey = masterKEY;
+    var ParentFolder = request.object.get("ParentFolder");
+    var currentid = request.object.id;
+    console.log("currentid " + currentid);
+    var videopointer = { "__type": "Pointer", "className": "test_TestInfo", "objectId": currentid };
+    // if (Type == "Folder") {
+    const FindQuery = new Parse.Query("test_TestInfo");
+    FindQuery.equalTo("ParentFolder", videopointer);
+    const Findresults = await FindQuery.find({ useMasterKey: true });
+
+    if (Findresults.length !== 0) {
+        return Promise.reject("Error:Can't delete this folder,it contains records");
+    }
+    //  }
+}
+catch (err) {
+    console.log("err in beforeDelete TestInfo");
+    console.log(err);
+    return Promise.reject("Error:Result not found");
+}
+
+
+
+
+
+
+Run at all times on 'beforeSave' trigger of 'Inquiries' class.
+try {
+    console.log("in beforesave knest_Inquiries!");
+    Parse.initialize(APPID);
+    Parse.masterKey = masterKEY;
+    //chk DrawingAttachment
+    var DrawingAttachment = request.object.get("DrawingAttachment");
+    if (!request.original) {
+        var InquiryNo = await getintIncrement(request)
+        //api call
+        function getintIncrement(request) {
+            return new Promise(function (resolve, reject) {
+                const options = {
+                    url: serverUrl + "/functions/Default_AutoIncreament",
+                    method: "Post",
+                    headers: {
+                        "X-Parse-Application-Id": APPID
+                    },
+                    body: {
+                        "className": "knest_Inquiries",
+                        "fieldName": "InquiryNo"
+                    },
+                    json: true
+                };
+                Request(options, function (err, res, body) {
+                    if (err) {
+                        console.error(err);
+                        return;
+                    }
+                    var error = body == "" ? true : false;
+                    if (error) {
+                        reject("result not found!");
+                    } else {
+                        resolve(body.result);
+                    }
+                });
+            });
+        }
+
+        InquiryNo = InquiryNo.toString()
+        request.object.set("InquiryNo", InquiryNo);
+        if (DrawingAttachment) {
+            request.object.set("InquiryStatus", "Pending");
+            request.object.set("InquiryType", "Drawing");
+        }
+
+    }
+
+} catch (err) {
+    console.log("err in beforesave knest_Inquiries");
+    console.log(err);
+    return Promise.reject("Error:Result not Found");
+}
+
+
+Run at all times on 'beforeSave' trigger of 'Orders' class.
+try {
+    console.log("in beforesave knest_Orders!");
+    Parse.initialize(APPID);
+    Parse.masterKey = masterKEY;
+    //chk DrawingAttachment
+    var DrawingAttachment = request.object.get("DrawingAttachment");
+    if (!request.original) {
+         //api call
+        var OrderNo = await getintIncrement(request)
+        function getintIncrement(request) {
+            return new Promise(function (resolve, reject) {
+                const options = {
+                    url: serverUrl + "/functions/Default_AutoIncreament",
+                    method: "Post",
+                    headers: {
+                        "X-Parse-Application-Id": APPID
+                    },
+                    body: {
+                        "className": "knest_Orders",
+                        "fieldName": "OrderNo"
+                    },
+                    json: true
+                };
+                Request(options, function (err, res, body) {
+                    if (err) {
+                        console.error(err);
+                        return;
+                    }
+                    var error = body == "" ? true : false;
+                    if (error) {
+                        reject("result not found!");
+                    } else {
+
+                        resolve(body.result);
+                    }
+                });
+            });
+        }
+        console.log(OrderNo);
+        OrderNo = OrderNo.toString();
+
+        request.object.set("OrderNo", OrderNo);
+
+        if (DrawingAttachment) {
+            request.object.set("OrderStatus", "Pending");
+            request.object.set("OrderType", "Drawing");
+        }
+
+    }
+
+} catch (err) {
+    console.log("err in beforesave knest_Orders");
+    console.log(err);
+    return Promise.reject("Error:Result not Found");
+}
+
+
+
+
+
 
 
 
@@ -254,8 +388,7 @@ try {
     if (Type == "Folder") {
         const FindQuery = new Parse.Query("elearning_Videos");
         FindQuery.equalTo("ParentFolder", videopointer);
-        const Findresults = await FindQuery.find({ useMasterKey: true });
-        
+        const Findresults = await FindQuery.find({ useMasterKey: true }); 
         if (Findresults.length !== 0) {
             return Promise.reject("Error:Can't delete this folder,it contains records");
         }
@@ -282,20 +415,102 @@ Ex 1): Parse.Cloud.beforeSave(Parse.User, request => {
   }
 });
 
-Ex 2):
-var _ = require("underscore");
-Parse.Cloud.beforeSave("Post", request => {
-  var post = request.object;
-  var toLowerCase = function(w) { return w.toLowerCase(); };
-  var words = post.get("text").split(/\b/);
-  words = _.map(words, toLowerCase);
-  var stopWords = ["the", "in", "and"]
-  words = _.filter(words, function(w) {
-    return w.match(/^\w+$/) && !   _.contains(stopWords, w);
-  });
-  var hashtags = post.get("text").match(/#.+?\b/g);
-  hashtags = _.map(hashtags, toLowerCase);
-  post.set("words", words);
-  post.set("hashtags", hashtags);
-});
 
+
+
+
+Custom Function:
+
+Parse.initialize(APPID);
+Parse.masterKey = masterKEY;
+var query = new Parse.Query(Parse.User);
+query.equalTo('username', request.params.username);
+var result = await query.first({useMasterKey:true})
+return result;
+
+
+
+custom function for razorpay payment verification
+const secret = "SB5RiFfxFEb@RCi";
+  const shasum = crypto.createHmac("sha256", secret);
+  shasum.update(JSON.stringify(request.body));
+  const digest = shasum.digest("hex");
+  console.log(digest, request.headers["x-razorpay-signature"]);
+  if (digest === request.headers["x-razorpay-signature"]) {
+     return{ status: "ok" }
+  } else {
+     return{ status: "invalid signature" }
+  }
+  
+
+
+custom function for paymentcapture:
+const { razorpay_signature, razorpay_payment_id, currency, amount, razorpay_order_id, env } = request.params
+let razor;
+if (env === "dev") {
+    razor = new razorpay({ key_id: "rzp_test_JuKUtrnG9SoyHk", key_secret: "R8A2gsp5HZliZZFTIErSY0cc", });
+} else {
+    razor = new razorpay({ key_id: "rzp_live_wtUytXxTyUkjds", key_secret: "ULPFsr27GcYBgaIJp6qO1oV9", });
+}
+    try {
+        //const response = await razor.payments.fetch(razorpay_payment_id)
+        const response = await razor.orders.fetchPayments(razorpay_order_id)
+        return response;
+    } catch (error) {
+        return { error: error.message }
+    }
+
+
+
+
+custom function for create order:
+const { payment_capture, amount, currency, env } = request.params
+let razor;
+if (env === "dev") {
+    razor = new razorpay({
+        key_id: "rzp_test_JuKUtrnG9SoyHk",
+        key_secret: "R8A2gsp5HZliZZFTIErSY0cc",
+    });
+
+} else {
+    razor = new razorpay({
+        key_id: "rzp_live_wtUytXxTyUkjds",
+        key_secret: "ULPFsr27GcYBgaIJp6qO1oV9",
+    });
+
+}
+const options = {
+    amount: amount * 100,
+    currency,
+    receipt: makeid(6),
+    payment_capture: 1,
+};
+try {
+    const response = await razor.orders.create(options);
+    console.log(response);
+    return {
+        id: response.id,
+        currency: response.currency,
+        amount: response.amount,
+    };
+
+} catch (error) {
+    console.log(error);
+}
+
+
+function makeid(length) {
+    var result = '';
+    var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+    var charactersLength = characters.length;
+    for (var i = 0; i < length; i++) {
+        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+    }
+    return result;
+}
+
+
+
+You can access params in logic builder like this:
+ex: request.params
+    var deviceIds = request.params.deviceId
