@@ -8,6 +8,7 @@ JSON Format
  3. [Dashboard](https://github.com/nxglabs/qik-docs/wiki/3.-Dashboard-JSON)
  4. [Form](https://github.com/nxglabs/qik-docs/wiki/4.-Form-JSON)
  5. [Menu](https://github.com/nxglabs/qik-docs/wiki/5.-Menu-JSON)
+ 6. [Cart Settings](https://github.com/nxglabs/qik-docs/wiki/6.-Cart-Functionality)
 
 
 Theming
