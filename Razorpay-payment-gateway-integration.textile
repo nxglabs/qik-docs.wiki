@@ -4,7 +4,7 @@ we can use here payment methods either using card payment, UPI/QR, NetBanking, o
 There are includes 4 plans.
 When we click on Buy now button at the same time display the Razorpay payment popup.
 We can choose anyone on that,(card payment, UPI/QR, NetBanking, or Wallet).
-1) Card Payment:
+1) **Card Payment**:
 When we select card payment:
  Enter your card no:
  Enter your expiry date of card:
@@ -16,7 +16,7 @@ Enter OTP:
 Then click on pay button:
 Then click either success or failed button:
 If we click on the Success button payment gets happened successfully.
-2) UPI/QR Payment:
+2) **UPI/QR Payment**:
   Enter your UPI ID:
   Scan Your QR code:
   Then click on the Pay button:
@@ -26,16 +26,16 @@ Then click on the pay button:
 Then click either success or failed button:
 If we click on the Success button payment gets happened successfully.
 If we don't want payment at the same time we can cancel the payment.
-3) Netbanking payment:
+3) **Netbanking payment**:
   Click on the net banking option:
   We can choose their different banking ex: HDFC, SBI, ICICI, Axis, Kotak, Yes, etc.
   Choose any one bank and then click on the pay button.
-4) Wallet:
+4) **Wallet**:
  Click on the Wallet option:
  We choose their different wallet ex: MobiKwik, FreeCharge, Airtel Money, JioMoney, PayZapp, etc.
  Click on pay button:
 
-Extend Functionality:
+**Plan Extend Functionality**:
 If our 3 months plan amount is 30 rs:
 If we want to extend this plan in 6 months and the plan amount is 60 rs.
 The plan price is automatically minus 30 rs automatically.
